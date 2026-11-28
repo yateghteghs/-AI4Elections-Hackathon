@@ -119,20 +119,20 @@ var AIVD_LANGUAGE_PACK = {
     yo: [[/\bidibo\b/, 2], [/\bdibo\b/, 2], [/\bbawo\b/, 2], [/\bkini\b/, 2], [/\bki ni\b/, 2], [/\bnibo\b/, 2], [/\bta ni\b/, 2], [/\btani\b/, 2],
          [/\bse mo\b/, 1], [/\bse\b/, 1], [/\bese\b/, 1], [/\bibo\b/, 1], [/\blati\b/, 1], [/\bmo le\b/, 1], [/\bawon\b/, 1], [/\beyi\b/, 1], [/\bmeloo\b/, 2], [/\bgbodo\b/, 2], [/\byoo\b/, 1], [/\bninu\b/, 1], [/\bkaadi\b/, 1]],
     ha: [[/\bzabe\b/, 2], [/\bzaben\b/, 2], [/\bzaba\b/, 2], [/\bkuri'?a\b/, 2], [/\byaya\b/, 2], [/\bshin\b/, 2], [/\bwane\b/, 2], [/\bwace\b/, 2],
-         [/\bdon allah\b/, 2], [/\brumfar?\b/, 2], [/\bdokar\b/, 2], [/\bkatin\b/, 1], [/\bzan\b/, 1], [/\bzai\b/, 1], [/\bidan\b/, 1], [/\bnawa\b/, 2], [/\bshekara\b/, 1]],
+         [/\bdon allah\b/, 2], [/\brumfar?\b/, 2], [/\bdokar\b/, 2], [/\bkatin\b/, 1], [/\bzan\b/, 1], [/\bzai\b/, 1], [/\bidan\b/, 1], [/\bnawa\b/, 2], [/\bshekara\b/, 1], [/\brajist/, 1], [/\bzuwa\b/, 1], [/\bjiha\b/, 1], [/\bcanza\b/, 1], [/\bsirri\b/, 1], [/\bmakaho\b/, 2], [/\bsakamako/, 1]],
     ig: [[/\bkedu\b/, 2], [/\bgini\b/, 2], [/\bntuli\b/, 2], [/\bv[o]{1,2}tu\b/, 2], [/\bebee\b/, 2], [/\bonye\b/, 2], [/\bnwere ike\b/, 2], [/\bbiko\b/, 2],
-         [/\bga-/, 1], [/\bka m\b/, 1], [/\bnke\b/, 1], [/\bole\b/, 1], [/\bafo\b/, 1], [/\bihe\b/, 1]]
+         [/\bga-/, 1], [/\bka m\b/, 1], [/\bnke\b/, 1], [/\bole\b/, 1], [/\bafo\b/, 1], [/\bihe\b/, 1], [/\benwere\b/, 2], [/\bozo\b/, 1], [/\bsteeti\b/, 1], [/\bndebanye\b/, 2], [/\bnzuzo\b/, 2], [/\bnsonaazu\b/, 2]]
   },
   // Function words with no topical meaning.
   stopwords: (
     // Yoruba
     'se mo mi ni ti o a e ki bi fun si ninu lati ati tabi won awon eyi yi naa le je ko kini bawo nibo nigba wo re ta tani ' +
-    'meloo gbodo to n emi yoo yio maa ba lo wa ' +
+    'meloo gbodo to n emi yoo yio maa ba lo wa mii miiran enikan lowo lo ni won n ' +
     // Hausa
     'shin ne ce da na ta ya za zan zai zamu ina me wane wace yaya idan ko ga don allah kada iya wani wata su mu ka ki sun ' +
-    'nawa ake bukata kafin yi faru kenan akwai cikin wanda wadda haka ' +
+    'nawa ake bukata kafin yi faru kenan akwai cikin wanda wadda haka zuwa ata ke wa ' +
     // Igbo
-    'kedu gini ka m ma bu nke i nwere ike biko onye ebee mgbe maka ya ha anyi gi di ihe ole ga adi tupu otu ' +
+    'kedu gini ka m ma bu nke i nwere ike biko onye ebee mgbe maka ya ha anyi gi di ihe ole ga adi tupu otu enwere ozo furu eme aka isi na ' +
     // Tiv (common function words; a Tiv speaker should extend this)
     'u ka nyi er nan sha shin ken ga'
   ).split(/\s+/),
@@ -144,7 +144,11 @@ var AIVD_LANGUAGE_PACK = {
     rira: ['buy', 'inducement'], ero: ['device', 'bvas'], esi: ['result'], ibudo: ['polling', 'unit'], ese: ['offence'],
     ijiya: ['penalty', 'liable', 'conviction'], afoju: ['visually', 'impaired', 'disability'], alaabo: ['disability'],
     ipolongo: ['campaign'], ejo: ['court', 'petition', 'tribunal'], foonu: ['phone', 'telephone'], aworan: ['photograph', 'picture'],
-    baje: ['fail', 'malfunction'], magomago: ['rig', 'malpractice'],
+    baje: ['fail', 'malfunction', 'replacement'], magomago: ['rig', 'malpractice'],
+    padanu: ['replacement', 'lost'], sonu: ['replacement', 'lost'], gbe: ['transfer'], ipinle: ['state'],
+    ran: ['assist'], iranlowo: ['assist'], asiri: ['secrecy', 'secret'], kede: ['announce', 'announcement', 'declare', 'declaration'],
+    aago: ['hour', 'time'], bere: ['commence', 'start'], pari: ['close'], tilekun: ['close'], ila: ['queue'], jabo: ['report'],
+    deruba: ['intimidate'], oluwoye: ['observer'], iwe: ['document'], oruko: ['register', 'name'], gba: ['collect', 'collection'],
     // Hausa
     zabe: ['election', 'vote'], zaben: ['election', 'vote'], zaba: ['vote'], kuri: ['vote', 'ballot'], kuria: ['vote', 'ballot'],
     katin: ['card'], kati: ['card'], rajista: ['register', 'registration'], shekara: ['age', 'years'], shekaru: ['age', 'years'],
@@ -152,13 +156,24 @@ var AIVD_LANGUAGE_PACK = {
     sayar: ['sell', 'inducement'], naura: ['device', 'bvas'], naurar: ['device', 'bvas'], urar: ['device', 'bvas'], sakamako: ['result'], rumfa: ['polling', 'unit'], rumfar: ['polling', 'unit'],
     laifi: ['offence'], hukunci: ['penalty', 'liable', 'conviction'], makaho: ['visually', 'impaired', 'disability'],
     nakasa: ['disability'], yakin: ['campaign'], kotu: ['court', 'petition'], waya: ['phone', 'telephone'], hoto: ['photograph', 'picture'],
-    lalace: ['fail', 'malfunction'], tantancewa: ['accreditation'], magudi: ['rig', 'malpractice'],
+    lalace: ['fail', 'malfunction', 'replacement'], tantancewa: ['accreditation'], magudi: ['rig', 'malpractice'],
+    rasa: ['replacement', 'lost'], bace: ['replacement', 'lost'], canza: ['transfer'], jiha: ['state'], rajistata: ['register', 'registration'],
+    rajistar: ['register', 'registration'], taimaka: ['assist'], taimako: ['assist'], sirri: ['secrecy', 'secret'],
+    sanar: ['announce', 'announcement', 'declare', 'declaration'], bayyana: ['declare', 'declaration', 'announce'], sakamakon: ['result'],
+    karfe: ['hour', 'time'], lokaci: ['hour', 'time'], bude: ['commence', 'open'], rufe: ['close'], rumfunan: ['polling', 'unit'],
+    layi: ['queue'], rahoto: ['report'], tsoratarwa: ['intimidate'], takardu: ['document'], takarda: ['document'], karba: ['collect', 'collection'],
+    karbi: ['collect', 'collection'], dindindin: ['permanent'],
     // Igbo
     ntuli: ['election', 'vote'], vootu: ['vote'], votu: ['vote'], tuo: ['vote'], debanye: ['register', 'registration'],
     ndebanye: ['register', 'registration'], afo: ['age', 'years'], ego: ['money', 'inducement'], zuo: ['buy', 'inducement'],
     igwe: ['device', 'bvas'], nsonaazu: ['result'], mpu: ['offence'], ntaramahuhu: ['penalty', 'liable', 'conviction'],
     kpuru: ['visually', 'impaired', 'disability'], nkwaru: ['disability'], mkposa: ['campaign'], ikpe: ['court', 'petition'],
-    ekwenti: ['phone', 'telephone'], foto: ['photograph', 'picture'], mebiri: ['fail', 'malfunction']
+    ekwenti: ['phone', 'telephone'], foto: ['photograph', 'picture'], mebiri: ['fail', 'malfunction', 'replacement'],
+    mebie: ['fail', 'malfunction', 'replacement'], efu: ['replacement', 'lost'], efuo: ['replacement', 'lost'], ikwaga: ['transfer'], kwaga: ['transfer'],
+    bufe: ['transfer'], aha: ['register', 'name'], steeti: ['state'], inyere: ['assist'], enyemaka: ['assist'], itu: ['vote'], atu: ['vote'],
+    nzuzo: ['secrecy', 'secret'], ekwuputa: ['announce', 'announcement', 'declare', 'declaration'], kwuputa: ['announce', 'announcement', 'declare', 'declaration'],
+    oge: ['hour', 'time'], amalite: ['commence', 'start'], malite: ['commence', 'start'], mechie: ['close'], mepee: ['commence', 'open'],
+    ahiri: ['queue'], koo: ['report'], akwukwo: ['document'], nara: ['collect', 'collection'], nweta: ['collect', 'collection']
   }
 };
 

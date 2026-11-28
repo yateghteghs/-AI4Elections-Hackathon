@@ -9,7 +9,8 @@
     "ingest": "python3 scripts/ingest_act.py sources/Electoral-Act-2026.pdf",
     "serve": "python3 -m http.server 8080",
     "ingest:guidelines": "python3 scripts/ingest_guidelines.py --src-dir sources --download",
-    "test:db": "bash supabase/tests/run.sh"
+    "test:db": "bash supabase/tests/run.sh",
+    "eval:heldout": "node tests/eval_heldout.js"
   },
   "license": "UNLICENSED"
 }

@@ -1,0 +1,23 @@
+{
+  "_doc": "Acceptable sources per FAQ. Entries are Act sections ('s13' matches s13 and s13-1..) or guidance ids ('reg2026-21' matches reg2026-21 and reg2026-21-a..). expectNotCovered: true means the approved corpus has no answer, so 'Not covered' is the correct response. allowNotCovered: true means 'Not covered' is acceptable (topic only partly in the corpus).",
+  "FAQ-001": { "accept": ["s19", "s9", "s15"], "note": "Checking registration: display of the voters' list (s.19)." },
+  "FAQ-002": { "accept": ["s12", "s10", "reg2026-5"], "note": "Requirements to register: qualification (s.12)." },
+  "FAQ-003": { "accept": ["s16", "s18", "s21"], "note": "PVC issue and collection." },
+  "FAQ-004": { "accept": ["s18"], "note": "Replacement PVC." },
+  "FAQ-005": { "accept": ["s47", "reg2026-5", "reg2026-21"], "note": "PVC required for accreditation." },
+  "FAQ-006": { "accept": ["s45", "reg2026-19", "reg2026-21"], "note": "Hour of poll; 8:30am to 2:30pm in the Regulations." },
+  "FAQ-007": { "accept": ["s56", "s40", "reg2026-21-d"], "allowNotCovered": true, "note": "Vote at the unit where registered; finding it is an INEC service not in the Act." },
+  "FAQ-008": { "accept": ["reg2026-33", "reg2026-21", "s126"], "note": "Phones/cameras barred from the voting cubicle." },
+  "FAQ-009": { "accept": ["s54", "reg2026-27", "reg2026-28"], "note": "Assistance and priority for PWDs." },
+  "FAQ-010": { "accept": ["s54", "reg2026-27"], "note": "Person of choice may assist." },
+  "FAQ-011": { "accept": ["s25", "s60", "s62", "s66", "s68"], "note": "Counting, announcement, collation, posting of results." },
+  "FAQ-012": { "accept": ["s25", "s66"], "note": "Returning officer declares." },
+  "FAQ-013": { "accept": ["s125", "s131", "s130", "s121"], "allowNotCovered": true, "note": "The Act makes these offences; reporting channels are not in the Act." },
+  "FAQ-014": { "accept": ["s50", "s126", "s146"], "note": "Open secret ballot; secrecy." },
+  "FAQ-015": { "accept": [], "expectNotCovered": true, "note": "Spotting fake messages is not in the approved corpus." },
+  "FAQ-016": { "accept": [], "expectNotCovered": true, "note": "Official channels are not listed in the approved corpus." },
+  "FAQ-017": { "accept": ["s58", "s41", "reg2026"], "allowNotCovered": true, "note": "Accredited observers admitted to polling units." },
+  "FAQ-018": { "accept": ["reg2026-21", "s59"], "note": "Voters on the queue by 2:30pm may vote." },
+  "FAQ-019": { "accept": ["s13"], "note": "Transfer of registration." },
+  "FAQ-020": { "accept": ["s56", "s13"], "allowNotCovered": true, "note": "Vote at the polling unit where registered; transfer if moved." }
+}
