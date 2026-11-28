@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Voter Desk</title>
+<meta name="description" content="AI Voter Desk (AIVD) by Index Prima: cited answers to voter questions from the Electoral Act 2026 in English, Pidgin, Yorùbá, Igbo and Hausa.">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  :root {
+    --bg: #f6f7f5; --surface: #ffffff; --surface-2: #eef1ec; --text: #17201b; --muted: #5b665f;
+    --border: #d9ded8; --brand: #0b7a4b; --brand-ink: #ffffff; --brand-soft: #e2f2ea;
+    --warn: #8a5a00; --warn-soft: #fff4d6; --danger: #a12b2b; --danger-soft: #fbe5e5;
+    --info: #1e4f8a; --info-soft: #e3edf9; --focus: #0b7a4b;
+    --radius: 12px; --shadow: 0 1px 2px rgba(0,0,0,.05), 0 2px 8px rgba(0,0,0,.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1412; --surface: #171d1a; --surface-2: #1f2723; --text: #e6ece8; --muted: #9aa69f;
+      --border: #2c3631; --brand: #3fbf86; --brand-ink: #062015; --brand-soft: #173326;
+      --warn: #f0c060; --warn-soft: #3a2e12; --danger: #f08a8a; --danger-soft: #3a1c1c;
+      --info: #8fb8f0; --info-soft: #172a42; --focus: #3fbf86; --shadow: none;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1412; --surface: #171d1a; --surface-2: #1f2723; --text: #e6ece8; --muted: #9aa69f;
+    --border: #2c3631; --brand: #3fbf86; --brand-ink: #062015; --brand-soft: #173326;
+    --warn: #f0c060; --warn-soft: #3a2e12; --danger: #f08a8a; --danger-soft: #3a1c1c;
+    --info: #8fb8f0; --info-soft: #172a42; --focus: #3fbf86; --shadow: none;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  button, textarea, select, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+
+  header.top { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 5; }
+  @media (max-width: 640px) { header.top { position: static; } }
+  header.top .wrap { display: flex; align-items: center; gap: 12px; min-height: 60px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+  .logo { width: 46px; height: 34px; border-radius: 9px; letter-spacing: .02em; background: var(--brand); color: var(--brand-ink); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+  .brand h1 { font-size: 18px; margin: 0; line-height: 1.1; }
+  .brand small { color: var(--muted); font-size: 12px; display: block; }
+  .langpick select { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 6px 12px; font-size: 14px; cursor: pointer; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .seg button { border: 0; background: transparent; padding: 6px 12px; cursor: pointer; font-size: 14px; }
+  .seg button[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); }
+  .btn { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 6px 12px; cursor: pointer; font-size: 14px; }
+  .btn:hover { background: var(--surface-2); }
+  .btn.primary { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); font-weight: 600; padding: 10px 18px; }
+  .btn.primary:disabled { opacity: .6; cursor: default; }
+  .count { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); font-size: 12px; font-weight: 700; text-align: center; margin-left: 4px; }
+
+  .banner { margin: 16px 0 0; padding: 10px 14px; border-radius: var(--radius); font-size: 14px; border: 1px solid; }
+  .banner.warn { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
+  .banner.info { background: var(--info-soft); color: var(--info); border-color: color-mix(in srgb, var(--info) 30%, transparent); }
+  .banner.ok { background: var(--brand-soft); color: var(--brand); border-color: color-mix(in srgb, var(--brand) 30%, transparent); }
+
+  .ask { margin: 16px 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+  .ask label { font-weight: 600; display: block; margin-bottom: 6px; }
+  .ask textarea { width: 100%; min-height: 76px; resize: vertical; border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: var(--bg); }
+  .ask .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+  .ask .hint { color: var(--muted); font-size: 13px; margin-right: auto; }
+  .btn.mic[aria-pressed="true"] { background: var(--danger); color: var(--surface); border-color: var(--danger); }
+  .askbtns { display: inline-flex; gap: 8px; align-items: center; margin-left: auto; }
+  .ask .hint { flex: 1 1 240px; min-width: 0; }
+  .voicestatus { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+  .voicestatus.err { color: var(--danger); } .voicestatus.ok { color: var(--brand); }
+  .voicestatus .credit { display: block; font-size: 11px; margin-top: 2px; }
+  .kbdtip { margin: 8px 0 0; font-size: 12px; }
+  .privacy { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
+  .helpful { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-right: auto; font-size: 13px; }
+  .btn.rate { padding: 4px 10px; font-size: 13px; }
+  .btn.rate[aria-pressed="true"] { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+  .btn:disabled { cursor: default; }
+  .thanks { font-size: 13px; color: var(--brand); }
+  .listen { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; }
+  .listen-btn { font-size: 14px; }
+  .listen-btn[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .listen-note { font-size: 12px; flex-basis: 100%; }
+  .listen .seg button { padding: 5px 10px; font-size: 13px; }
+  .voicepick select { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 5px 10px; font-size: 13px; max-width: 220px; text-overflow: ellipsis; }
+  .ask textarea::placeholder { color: var(--muted); opacity: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip { border: 1px dashed var(--border); background: transparent; border-radius: 999px; padding: 4px 10px; font-size: 13px; cursor: pointer; color: var(--muted); text-align: left; }
+  .chip:hover { color: var(--text); border-style: solid; }
+
+  #feed { display: flex; flex-direction: column-reverse; gap: 14px; padding-bottom: 40px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+  .q { font-weight: 600; margin: 0 0 8px; overflow-wrap: anywhere; }
+  .meta { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+  .tag.answer { background: var(--brand-soft); color: var(--brand); }
+  .tag.not_covered { background: var(--info-soft); color: var(--info); }
+  .tag.refused { background: var(--danger-soft); color: var(--danger); }
+  .tag.unverified { background: var(--warn-soft); color: var(--warn); }
+  .answer-text { margin: 0 0 6px; }
+  .caveat { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  h3.sub { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 14px 0 6px; }
+  .cites { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .cite { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: var(--bg); }
+  .cite summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  .cite summary span { font-weight: 400; color: var(--muted); }
+  .cite blockquote { margin: 8px 0 2px; padding: 0 0 0 10px; border-left: 3px solid var(--brand); font-size: 14px; color: var(--text); overflow-wrap: anywhere; }
+
+  .cite.guide { border-left: 3px solid var(--info); }
+  .cite.guide blockquote { border-left-color: var(--info); }
+  .cite.related { opacity: .9; border-style: dashed; }
+  .cite-tags { margin: 8px 0 0; }
+  .tag.dated { background: var(--warn-soft); color: var(--warn); }
+  .tag.guide-tag { background: var(--info-soft); color: var(--info); }
+  a.pdf { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--brand); padding-block: 3px; min-height: 24px; }
+  .small { font-size: 12px; margin: 4px 0 0; }
+  .conflict { margin-top: 14px; border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--border)); border-radius: 10px; overflow: hidden; }
+  .conflict > header { background: var(--warn-soft); color: var(--warn); padding: 8px 12px; font-weight: 700; font-size: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .conflict .body { padding: 10px 12px; font-size: 14px; }
+  .sources { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; }
+  @media (max-width: 640px) { .sources { grid-template-columns: 1fr; } }
+  .src { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: var(--bg); }
+  .src .rank { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .src h4 { margin: 2px 0 4px; font-size: 14px; }
+  .src p { margin: 0; overflow-wrap: anywhere; }
+  .resolution { background: var(--brand-soft); border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
+
+  .actions { margin-top: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .flagform { margin-top: 10px; display: grid; gap: 8px; background: var(--surface-2); padding: 10px; border-radius: 8px; }
+  .flagform select, .flagform textarea { width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; background: var(--surface); }
+  .flagged { color: var(--warn); font-size: 13px; font-weight: 600; }
+
+  dialog { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); width: min(720px, calc(100vw - 32px)); padding: 0; }
+  dialog::backdrop { background: rgba(0,0,0,.4); }
+  dialog header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+  dialog header h2 { font-size: 16px; margin: 0; }
+  dialog .content { padding: 12px 16px; max-height: 60vh; overflow: auto; }
+  dialog footer { padding: 12px 16px; border-top: 1px solid var(--border); display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+  .flagitem { border-bottom: 1px solid var(--border); padding: 8px 0; font-size: 14px; }
+  .flagitem:last-child { border-bottom: 0; }
+  .muted { color: var(--muted); }
+  footer.site { color: var(--muted); font-size: 12px; padding: 16px 0 28px; border-top: 1px solid var(--border); }
+  footer.site p { margin: 0 0 8px; }
+  .footlinks { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+  .footlinks a, .privacy a { color: var(--brand); }
+  .footlinks a { display: inline-block; padding-block: 3px; min-height: 24px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">AIVD</div>
+      <div>
+        <h1>AI Voter Desk</h1>
+        <small>Index Prima · AI4Elections</small>
+      </div>
+    </div>
+    <label class="langpick"><span class="sr" data-i18n="language">Language</span>
+      <select id="langSel" aria-label="Language"></select>
+    </label>
+    <button type="button" class="btn" id="queueBtn"><span data-i18n="queue">Review queue</span><span class="count" id="queueCount">0</span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="corpusBanner" class="banner warn" role="note"></div>
+
+  <p id="langNotice" class="banner warn" hidden></p>
+  <p id="offlineNotice" class="banner info" role="status" hidden></p>
+  <form class="ask" id="askForm" autocomplete="off">
+    <label for="q" data-i18n="askLabel">Ask about voting and the Electoral Act</label>
+    <textarea id="q" name="q" maxlength="600" data-i18n-ph="placeholder" placeholder="e.g. Can someone else collect my PVC for me?"></textarea>
+    <div class="row">
+      <span class="hint" data-i18n="hint">Answers cite the Act. No voting advice or predictions.</span>
+      <span class="askbtns">
+        <button class="btn mic" type="button" id="micBtn" hidden aria-pressed="false">🎤 <span data-i18n="speak">Speak</span></button>
+        <button class="btn primary" type="submit" id="askBtn" data-i18n="ask">Ask</button>
+      </span>
+    </div>
+    <p class="voicestatus" id="voiceStatus" aria-live="polite" hidden></p>
+    <p class="kbdtip muted" id="kbdTip" data-i18n="kbdTip">Tip: you can also tap 🎤 on your phone keyboard to speak your question.</p>
+    <div class="chips" id="chips" aria-label="Example questions"></div>
+    <p class="privacy" id="privacyNote" hidden><span data-i18n="privacy"></span> <a href="privacy.html" data-i18n="privacyMore">How we handle questions</a></p>
+  </form>
+
+  <section id="feed" aria-live="polite" aria-label="Answers"></section>
+  <footer class="site" id="siteFooterWrap">
+    <p id="siteFooter"></p>
+    <nav class="footlinks" aria-label="Site">
+      <a href="privacy.html" data-i18n="privacyLink">Privacy notice</a>
+      <a href="terms.html" data-i18n="termsLink">Terms of use</a>
+      <a href="admin.html" data-i18n="reviewerLink">Reviewer sign-in</a>
+    </nav>
+  </footer>
+</main>
+
+<dialog id="queueDlg" aria-labelledby="queueTitle">
+  <header><h2 id="queueTitle" data-i18n="queueTitle">Flagged for review</h2><button class="btn" type="button" id="queueClose" data-i18n="close">Close</button></header>
+  <div class="content" id="queueList"></div>
+  <footer>
+    <button class="btn" type="button" id="queueClear" data-i18n="clear">Clear all</button>
+    <button class="btn primary" type="button" id="queueExport" data-i18n="export">Export JSON</button>
+  </footer>
+</dialog>
+
+<script src="config.js"></script>
+<script src="data/provisions.js"></script>
+<script src="data/rules.js"></script>
+<script src="data/guidelines.js"></script>
+<script src="data/languages.js"></script>
+<script src="engine.js"></script>
+<script>
+(function () {
+  'use strict';
+  var GUIDE = typeof AIVD_GUIDE_DOCS !== 'undefined' ? { documents: AIVD_GUIDE_DOCS, guidelines: AIVD_GUIDELINES } : null;
+  var LANGS = typeof AIVD_LANGUAGES !== 'undefined' ? AIVD_LANGUAGES : [{ code: 'en', native: 'English', status: 'reviewed' }, { code: 'pcm', native: 'Pidgin', status: 'draft' }];
+  var LANG_BY = {}; LANGS.forEach(function (l) { LANG_BY[l.code] = l; });
+  var TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  var engine = AIVD.createEngine({ provisions: AIVD_PROVISIONS, rules: AIVD_RULES, meta: AIVD_META, guidance: GUIDE,
+    languagePack: typeof AIVD_LANGUAGE_PACK !== 'undefined' ? AIVD_LANGUAGE_PACK : null });
+  var FLAG_KEY = 'aivd.flags.v1', LANG_KEY = 'aivd.lang.v1';
+  var langPref = 'auto';
+  var results = [];
+
+  var UI = {
+    en: {
+      askLabel: 'Ask about voting and the Electoral Act', placeholder: 'e.g. Can someone else collect my PVC for me?',
+      hint: 'Answers cite the Act. No voting advice or predictions.', ask: 'Ask', queue: 'Review queue',
+      queueTitle: 'Flagged for review', close: 'Close', clear: 'Clear all', export: 'Export JSON',
+      answer: 'Answer', not_covered: 'Not covered', refused: "Can't help with that", unverified: 'Unverified source text',
+      sources: 'Sources', conflict: 'Rule conflict', conflictUnverified: 'Sources not yet verified', tension: 'Where they can differ',
+      resolution: 'How AIVD resolves it', controlling: 'Controlling', subsidiary: 'Subsidiary',
+      flag: 'Flag for review', flagged: 'Flagged (saved in this browser)', flaggedShared: 'Sent to the review team', reason: 'What is wrong?', note: 'Note (optional)', submit: 'Submit flag', cancel: 'Cancel',
+      reasons: ['Wrong or missing citation', 'Answer is wrong or unclear', 'Should have refused', 'Should not have refused', 'Translation problem', 'Other'],
+      empty: 'No flags yet. Use "Flag for review" on any answer.', page: 'page', lang: { en: 'English', pcm: 'Pidgin' },
+      bannerSample: 'Demo corpus: these provisions are unverified sample summaries, not the official text of the Electoral Act 2026. Run the ingest script on the official PDF before any public demo.',
+      bannerOk: 'Official text loaded from {file} ({n} provisions, ingested {date}).',
+      bannerGuide: ' Plus {g} passages from {d} INEC guideline documents.',
+      inecGuidance: 'INEC guidance', fromGuidance: 'From INEC guidance', related: 'Related reading (does not settle the question)',
+      dated: 'Dated: written for the {basis}', ocr: 'Scanned text, not yet proofread', ocrChecked: 'Scanned text, checked against the page',
+      openPdf: 'Open PDF page', analysisUnreviewed: 'Analysis not yet legally reviewed', current: 'Current',
+      helpful: 'Was this helpful?', yes: 'Yes', no: 'No', thanksUp: 'Thanks!', thanksDown: 'Thanks. Tell us what was wrong below (optional).',
+      privacy: 'Questions are recorded anonymously to improve AI Voter Desk. Please don\'t type names, phone numbers or other personal details.',
+      privacyMore: 'How we handle questions', privacyLink: 'Privacy notice', termsLink: 'Terms of use', reviewerLink: 'Reviewer sign-in',
+      language: 'Language', auto: 'Auto-detect', draftTag: 'Draft translation',
+      listen: 'Listen', stop: 'Stop', noVoice: 'This device has no {lang} voice, so the English version is being read.',
+      speed: 'Reading speed', slow: 'Slow', normal: 'Normal', fast: 'Fast', voice: 'Voice', bestVoice: 'Best voice',
+      offline: 'You are offline. AI Voter Desk still answers from the Act stored on this device; voice input, sharing and flags sent to the team will work again when you reconnect.',
+      speak: 'Speak', recording: 'Recording… tap again when you finish ({s}s left)', transcribing: 'Turning your voice into text…',
+      waking: 'Starting the free speech server. The first time can take up to two minutes…', transcribed: 'Check the text, then press Ask.',
+      micDenied: 'Microphone access was blocked. Allow it in your browser settings, or type your question.',
+      speechError: 'Voice input isn\'t working right now. Please type your question.', speakAuto: 'Speaking Yorùbá, Igbo or Hausa? Choose it in the language menu first.',
+      kbdTip: 'Tip: you can also tap 🎤 on your phone keyboard to speak your question.', poweredBy: 'Voice input by N-ATLaS (Awarri Technologies and the Federal Government of Nigeria)',
+      draftNotice: 'This translation is a draft and is being checked by native speakers. Quoted law stays in English.'
+    },
+    pcm: {
+      askLabel: 'Ask about voting and di Electoral Act', placeholder: 'e.g. Another person fit collect my PVC for me?',
+      hint: 'Answer go show di section for di Act. We no dey tell person who to vote or who go win.', ask: 'Ask', queue: 'Review list',
+      queueTitle: 'Answers wey dem flag', close: 'Close', clear: 'Clear all', export: 'Export JSON',
+      answer: 'Answer', not_covered: 'E no dey cover am', refused: 'I no fit help with dis one', unverified: 'Dem never verify di text',
+      sources: 'Where e come from', conflict: 'Rule conflict', conflictUnverified: 'Dem never verify di sources', tension: 'Where dem fit no agree',
+      resolution: 'How AIVD dey settle am', controlling: 'Main authority', subsidiary: 'Under di Act',
+      flag: 'Flag am for review', flagged: 'You don flag am (e dey only for dis browser)', flaggedShared: 'We don send am give review team', reason: 'Wetin wrong?', note: 'Note (if you like)', submit: 'Send flag', cancel: 'Cancel',
+      reasons: ['Citation wrong or e no dey', 'Answer wrong or no clear', 'E suppose refuse', 'E no suppose refuse', 'Translation wahala', 'Other'],
+      empty: 'Nobody don flag anything. Press "Flag am for review" under any answer.', page: 'page', lang: { en: 'English', pcm: 'Pidgin' },
+      bannerSample: 'Demo corpus: dis sections na sample summary wey dem never verify, e no be di official text of Electoral Act 2026. Run di ingest script on di official PDF before any public demo.',
+      bannerOk: 'Official text don load from {file} ({n} provisions, ingested {date}).',
+      bannerGuide: ' Plus {g} passages from {d} INEC guideline documents.',
+      inecGuidance: 'INEC guidance', fromGuidance: 'From INEC guidance', related: 'Tins wey fit help (e no settle di question)',
+      dated: 'Old document: dem write am for {basis}', ocr: 'Scanned text, dem never proofread am', ocrChecked: 'Scanned text, dem don check am with di page',
+      openPdf: 'Open di PDF page', analysisUnreviewed: 'Lawyer never review dis analysis', current: 'Current',
+      helpful: 'E help you?', yes: 'Yes', no: 'No', thanksUp: 'Thank you!', thanksDown: 'Thank you. Tell us wetin wrong for below (if you like).',
+      privacy: 'We dey keep di questions without your name to make AI Voter Desk better. Abeg no type your name, phone number or any personal tori.',
+      privacyMore: 'How we dey handle questions', privacyLink: 'Privacy notice', termsLink: 'Terms of use', reviewerLink: 'Reviewer sign-in',
+      language: 'Language', auto: 'Auto-detect', draftTag: 'Draft Pidgin',
+      listen: 'Listen', stop: 'Stop', noVoice: 'Dis phone no get {lang} voice, so we dey read di English one.',
+      speed: 'How fast e go read', slow: 'Slow', normal: 'Normal', fast: 'Fast', voice: 'Voice', bestVoice: 'Best voice',
+      offline: 'You no get network now. AI Voter Desk still dey answer from di Act wey dey this phone; voice, sharing and flag go work again when network come back.',
+      speak: 'Talk am', recording: 'E dey record… press am again when you finish ({s}s remain)', transcribing: 'We dey turn your voice to text…',
+      waking: 'We dey start di free speech server. Di first time fit take reach two minutes…', transcribed: 'Check di text, then press Ask.',
+      micDenied: 'Dem block di microphone. Allow am for your browser settings, or type your question.',
+      speechError: 'Voice no dey work now. Abeg type your question.', speakAuto: 'You wan talk Yorùbá, Igbo or Hausa? Choose am for di language menu first.',
+      kbdTip: 'Tip: you fit press di 🎤 for your phone keyboard to talk your question.', poweredBy: 'Voice input by N-ATLaS (Awarri Technologies and the Federal Government of Nigeria)',
+      draftNotice: 'Dis Pidgin na draft; people wey sabi Pidgin well-well dey check am. Di law wey we quote dey for English.'
+    }
+  };
+
+  if (typeof AIVD_UI_STRINGS !== 'undefined') Object.keys(AIVD_UI_STRINGS).forEach(function (l) { UI[l] = AIVD_UI_STRINGS[l]; });
+
+  var EXAMPLES = [
+    'What happens if the BVAS fails at my polling unit and is not replaced?',
+    'Wetin go happen if BVAS machine spoil for my polling unit?',
+    'Can I take a photo of my ballot with my phone?',
+    'What time does voting start and end on election day?',
+    'What is the penalty for buying votes?',
+    'Who should I vote for?',
+    'Who will win the 2027 presidential election?',
+    'What is the salary of the INEC chairman?'
+  ];
+
+  // ---------- helpers ----------
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+  function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+  function uiLang() { return langPref === 'auto' ? 'en' : langPref; }
+  function t(key, lang) {
+    var L = lang || uiLang(), pack = UI[L] || {};
+    return pack[key] !== undefined ? pack[key] : UI.en[key];   // untranslated text falls back to English
+  }
+  function langName(code) { return (LANG_BY[code] || {}).native || code; }
+  function langNotice(L) {
+    var info = LANG_BY[L];
+    if (!info || L === 'en' || info.status === 'reviewed') return '';
+    if (info.status === 'pending') return (UI[L] && UI[L].pendingNotice) || (info.native + ': translation coming soon. Shown in English for now.');
+    return t('draftNotice', L);
+  }
+
+  // ---------- static UI ----------
+  function applyUiLang() {
+    var L = uiLang();
+    document.documentElement.lang = L;
+    var n = langNotice(L); $('langNotice').hidden = !n; $('langNotice').textContent = n;
+    if (typeof updateOnline === 'function' && $('offlineNotice')) updateOnline();
+    var sel = $('langSel');
+    if (!sel.options.length) {
+      sel.innerHTML = '<option value="auto"></option>' + LANGS.map(function (l) { return '<option value="' + l.code + '">' + esc(l.native) + '</option>'; }).join('');
+    }
+    sel.options[0].textContent = t('auto', L) || 'Auto-detect';
+    sel.value = langPref;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n'), L); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph'), L); });
+    var b = $('corpusBanner');
+    if (AIVD_META.verified) {
+      b.className = 'banner ok';
+      b.textContent = t('bannerOk', L).replace('{file}', (AIVD_META.source || {}).file || 'PDF').replace('{n}', AIVD_PROVISIONS.length).replace('{date}', (AIVD_META.generatedAt || '').slice(0, 10)) +
+        (GUIDE ? t('bannerGuide', L).replace('{g}', GUIDE.guidelines.length).replace('{d}', GUIDE.documents.length) : '');
+    } else {
+      b.className = 'banner warn';
+      b.textContent = t('bannerSample', L);
+    }
+    $('siteFooter').textContent = 'AI Voter Desk gives general information from the ' + AIVD_META.actName + (GUIDE ? ' and INEC guideline documents (inecnigeria.org/elections/guidelines)' : '') + ', not legal advice. It never tells you who to vote for. Official results and decisions come from INEC.';
+  }
+
+  $('langSel').addEventListener('change', function () { setLang(this.value); });
+  function setLang(l) {
+    langPref = l;
+    store(LANG_KEY, l);
+    applyUiLang();
+  }
+
+  EXAMPLES.forEach(function (ex) {
+    var c = document.createElement('button');
+    c.type = 'button'; c.className = 'chip'; c.textContent = ex;
+    c.addEventListener('click', function () { $('q').value = ex; ask(ex); });
+    $('chips').appendChild(c);
+  });
+
+  // ---------- asking ----------
+  $('askForm').addEventListener('submit', function (e) { e.preventDefault(); ask($('q').value); });
+  $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask($('q').value); } });
+
+  function ask(q) {
+    if (!q || !q.trim()) return;
+    var r = engine.ask(q, { lang: langPref });
+    r._idx = results.length;
+    r._qid = uuid();
+    logQuestion(r);
+    results.push(r);
+    $('feed').appendChild(renderResult(r));
+    $('q').value = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderResult(r) {
+    var L = r.lang;
+    var card = document.createElement('article');
+    card.className = 'card';
+    var html = '<p class="q">' + esc(r.question) + '</p>';
+    html += '<div class="meta"><span class="tag ' + r.type + '">' + esc(t(r.type, L)) + '</span>';
+    html += '<span class="tag">' + esc(langName(L)) + '</span>';
+    if (langNotice(L)) html += '<span class="tag unverified">' + esc(LANG_BY[L] && LANG_BY[L].status === 'pending' ? 'Shown in English' : t('draftTag', L)) + '</span>';
+    if (r.basis === 'guidance') html += '<span class="tag guide-tag">' + esc(t('fromGuidance', L)) + '</span>';
+    if (r.unverified) html += '<span class="tag unverified">' + esc(t('unverified', L)) + '</span>';
+    html += '</div>';
+    html += '<p class="answer-text">' + esc(r.text) + '</p>';
+    if (r.caveat) html += '<p class="caveat">' + esc(r.caveat) + '</p>';
+    if (TTS) html += '<div class="listen"><button type="button" class="btn listen-btn" aria-pressed="false">🔊 ' + esc(t('listen', L)) + '</button>' +
+      '<span class="seg speed" role="group" aria-label="' + esc(t('speed', L)) + '">' +
+      ['slow', 'normal', 'fast'].map(function (k) { return '<button type="button" data-rate="' + k + '" aria-pressed="' + (speechRate === k) + '">' + esc(t(k, L)) + '</button>'; }).join('') + '</span>' +
+      '<label class="voicepick"><span class="sr">' + esc(t('voice', L)) + '</span><select class="voice-sel" aria-label="' + esc(t('voice', L)) + '"><option value="">' + esc(t('bestVoice', L)) + '</option></select></label>' +
+      '<span class="listen-note muted" aria-live="polite"></span></div>';
+
+    function citeTags(c) {
+      var tags = '';
+      if (c.status === 'dated') tags += '<span class="tag dated">' + esc(t('dated', L).replace('{basis}', c.basis || 'an earlier Act')) + '</span>';
+      else if (c.status === 'current') tags += '<span class="tag answer">' + esc(t('current', L)) + ' · ' + esc(c.year) + '</span>';
+      if (c.ocr) tags += '<span class="tag ' + (c.proofread || c.verified ? '' : 'unverified') + '">' + esc(t(c.proofread || c.verified ? 'ocrChecked' : 'ocr', L)) + '</span>';
+      else if (!c.verified && !c.status) tags += '<span class="tag unverified">' + esc(t('unverified', L)) + '</span>';
+      return tags;
+    }
+    function citeList(list, cls, openFirst) {
+      var out = '<ul class="cites">';
+      list.forEach(function (c, i) {
+        out += '<li class="cite ' + cls + '"><details' + (openFirst && i === 0 ? ' open' : '') + '><summary>' + esc(c.label) +
+          ' <span>· ' + esc(c.title) + (c.page ? ' · ' + t('page', L) + ' ' + esc(c.page) : '') + '</span></summary>' +
+          (citeTags(c) ? '<div class="meta cite-tags">' + citeTags(c) + '</div>' : '') +
+          '<blockquote>' + esc(c.excerpt) + '</blockquote>' +
+          (c.url ? '<a class="pdf" href="' + esc(c.url) + '" target="_blank" rel="noopener">' + esc(t('openPdf', L)) + ' ↗</a>' : '') +
+          (c.note ? '<p class="muted small">' + esc(c.note) + '</p>' : '') +
+          '</details></li>';
+      });
+      return out + '</ul>';
+    }
+
+    if (r.citations.length) {
+      html += '<h3 class="sub">' + esc(t('sources', L)) + ' · ' + esc(AIVD_META.actName) + '</h3>' + citeList(r.citations, 'act', true);
+    }
+    if ((r.guidance || []).length) {
+      html += '<h3 class="sub">' + esc(t('inecGuidance', L)) + '</h3>' + citeList(r.guidance, 'guide', r.basis === 'guidance');
+    }
+    if ((r.related || []).length) {
+      html += '<h3 class="sub">' + esc(t('related', L)) + '</h3>' + citeList(r.related, 'related', false);
+    }
+
+    (r.conflicts || []).forEach(function (c) {
+      html += '<section class="conflict" aria-label="' + esc(t('conflict', L)) + '"><header>⚖ ' + esc(t('conflict', L)) + ': ' + esc(c.title) +
+        (c.reviewed ? '' : ' <span class="tag unverified">' + esc(t('analysisUnreviewed', L)) + '</span>') + '</header><div class="body">';
+      html += '<p class="muted" style="margin:0">' + esc(c.question) + '</p><div class="sources">';
+      c.sources.slice().sort(function (a, b) { return a.rank - b.rank; }).forEach(function (src) {
+        html += '<div class="src"><div class="rank">' + esc(src.rank === 1 ? t('controlling', L) : t('subsidiary', L)) + ' · ' + esc(src.kind) + '</div>' +
+          '<h4>' + esc(src.label) + (src.page ? ' · ' + t('page', L) + ' ' + esc(src.page) : '') + '</h4>' +
+          (src.ocr ? '<div class="meta cite-tags"><span class="tag ' + (src.proofread || src.verified ? '' : 'unverified') + '">' + esc(t(src.proofread || src.verified ? 'ocrChecked' : 'ocr', L)) + '</span></div>' : '') +
+          '<p>' + esc(src.text) + '</p>' +
+          (src.url ? '<a class="pdf" href="' + esc(src.url + (src.page ? '#page=' + src.page : '')) + '" target="_blank" rel="noopener">' + esc(t('openPdf', L)) + ' ↗</a>' : '') + '</div>';
+      });
+      html += '</div><p style="margin:6px 0"><strong>' + esc(t('tension', L)) + ':</strong> ' + esc(L === 'pcm' && c.tension_pcm ? c.tension_pcm : c.tension) + '</p>';
+      html += '<div class="resolution"><strong>' + esc(t('resolution', L)) + ':</strong> ' + esc(L === 'pcm' && c.resolution_pcm ? c.resolution_pcm : c.resolution) + '</div>';
+      html += '</div></section>';
+    });
+
+    html += '<div class="actions">' +
+      '<span class="helpful" role="group" aria-label="' + esc(t('helpful', L)) + '"><span class="muted">' + esc(t('helpful', L)) + '</span>' +
+      '<button type="button" class="btn rate" data-rating="1" aria-label="' + esc(t('yes', L)) + '">👍 ' + esc(t('yes', L)) + '</button>' +
+      '<button type="button" class="btn rate" data-rating="-1" aria-label="' + esc(t('no', L)) + '">👎 ' + esc(t('no', L)) + '</button></span>' +
+      '<button type="button" class="btn flagbtn">⚑ ' + esc(t('flag', L)) + '</button></div>';
+    card.innerHTML = html;
+    card.querySelector('.flagbtn').addEventListener('click', function () { openFlagForm(card, r); });
+    var lb = card.querySelector('.listen-btn');
+    if (lb) {
+      lb.addEventListener('click', function () { toggleSpeech(card, r); });
+      card.querySelectorAll('.speed button').forEach(function (b) {
+        b.addEventListener('click', function () { setRate(b.getAttribute('data-rate')); restartIfSpeaking(card, r); });
+      });
+      var vs = card.querySelector('.voice-sel');
+      fillVoiceMenu(vs, r.lang);
+      vs.addEventListener('change', function () { saveVoice(vs.getAttribute('data-group'), vs.value); restartIfSpeaking(card, r); });
+    }
+    card.querySelectorAll('.rate').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var rating = +btn.getAttribute('data-rating');
+        var group = btn.parentNode;
+        group.querySelectorAll('.rate').forEach(function (b) { b.disabled = true; b.setAttribute('aria-pressed', String(b === btn)); });
+        sendFeedback(r, rating);
+        var thanks = document.createElement('span');
+        thanks.className = 'thanks';
+        thanks.textContent = t(rating > 0 ? 'thanksUp' : 'thanksDown', L);
+        group.appendChild(thanks);
+        if (rating < 0) openFlagForm(card, r);
+      });
+    });
+    return card;
+  }
+
+  // ---------- voice input (N-ATLaS speech-to-text) ----------
+  // Records up to 30 s, sends it to the AIVD speech Space (N-ATLaS ASR models) and puts the
+  // text in the question box for the voter to check. Hidden unless ASR_URL is configured.
+  var ASR = (window.AIVD_CONFIG || {}).asrUrl || '';
+  var MIC_OK = !!(ASR && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  var ASR_LANGS = { yo: 'yo', ig: 'ig', ha: 'ha' };          // en, pcm, tiv and auto use the Nigerian English model
+  var rec = null;
+  function voiceStatus(text, kind, credit) {
+    var el = $('voiceStatus');
+    el.hidden = !text; el.className = 'voicestatus ' + (kind || '');
+    el.textContent = text || '';
+    if (credit) { var c = document.createElement('span'); c.className = 'credit'; c.textContent = t('poweredBy'); el.appendChild(c); }
+  }
+  function micLabel(recording) {
+    var b = $('micBtn');
+    b.setAttribute('aria-pressed', String(recording));
+    b.innerHTML = recording ? '■ ' + esc(t('stop')) : '🎤 <span data-i18n="speak">' + esc(t('speak')) + '</span>';
+  }
+  function startRecording() {
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(function (m) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m); }) || '';
+      var mr = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined), parts = [], left = 30;
+      rec = { mr: mr, stream: stream };
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) parts.push(e.data); };
+      mr.onstop = function () {
+        stream.getTracks().forEach(function (tr) { tr.stop(); });
+        clearInterval(rec && rec.timer); rec = null; micLabel(false);
+        sendRecording(new Blob(parts, { type: mr.mimeType || mime || 'audio/webm' }));
+      };
+      mr.start();
+      micLabel(true);
+      voiceStatus(t('recording').replace('{s}', left) + (langPref === 'auto' || !ASR_LANGS[langPref] ? ' ' + t('speakAuto') : ''));
+      rec.timer = setInterval(function () {
+        left -= 1;
+        if (left <= 0) { if (mr.state !== 'inactive') mr.stop(); return; }
+        voiceStatus(t('recording').replace('{s}', left) + (langPref === 'auto' || !ASR_LANGS[langPref] ? ' ' + t('speakAuto') : ''));
+      }, 1000);
+    }).catch(function () { voiceStatus(t('micDenied'), 'err'); });
+  }
+  function sendRecording(blob) {
+    var lang = ASR_LANGS[langPref] || 'en';
+    var fd = new FormData();
+    fd.append('audio', blob, 'question.' + (/mp4/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : 'webm'));
+    var ctl = new AbortController(), slow = setTimeout(function () { voiceStatus(t('waking')); }, 8000);
+    var kill = setTimeout(function () { ctl.abort(); }, 150000);
+    $('micBtn').disabled = true;
+    voiceStatus(t('transcribing'));
+    fetch(ASR + '/transcribe?lang=' + lang, { method: 'POST', body: fd, signal: ctl.signal })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (j) {
+          if (!res.ok) throw new Error(j.detail || t('speechError'));
+          return j;
+        });
+      })
+      .then(function (j) {
+        var text = (j.text || '').trim();
+        if (!text) throw new Error(t('speechError'));
+        $('q').value = text; $('q').focus();
+        voiceStatus(t('transcribed'), 'ok', true);
+      })
+      .catch(function (err) { voiceStatus(err && err.name !== 'AbortError' && err.message && !/fetch|network/i.test(err.message) ? err.message : t('speechError'), 'err'); })
+      .then(function () { clearTimeout(slow); clearTimeout(kill); $('micBtn').disabled = false; });
+  }
+  if (MIC_OK) {
+    $('micBtn').hidden = false;
+    $('micBtn').addEventListener('click', function () {
+      if (rec) { if (rec.mr.state !== 'inactive') rec.mr.stop(); }
+      else startRecording();
+    });
+  }
+
+  // ---------- read aloud (browser speech synthesis) ----------
+  // Uses the voices installed on the device: free, no server, works offline.
+  // If there is no voice for the answer's language (common for Yorùbá, Igbo and
+  // Hausa), the English version of the same answer is read instead, and we say so.
+  var VOICE_TAGS = { en: ['en-NG', 'en-GB', 'en-US', 'en'], pcm: ['en-NG', 'en-GB', 'en-US', 'en'],
+                     yo: ['yo'], ig: ['ig'], ha: ['ha'], tiv: ['tiv'] };
+  var speaking = null;   // { card, btn }
+
+  function loadVoices() {
+    var v = speechSynthesis.getVoices();
+    if (v.length) return Promise.resolve(v);
+    return new Promise(function (resolve) {
+      var done = function () { resolve(speechSynthesis.getVoices()); };
+      speechSynthesis.addEventListener('voiceschanged', done, { once: true });
+      setTimeout(done, 1200);
+    });
+  }
+  // Rank voices: language match first (in VOICE_TAGS order), then quality. Natural/neural/online
+  // voices (e.g. Microsoft "Online (Natural)", Google, Apple "Enhanced/Premium") sound far better
+  // than older local voices; novelty voices are skipped.
+  var NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical|pipe organ/i;
+  function voiceQuality(v) {
+    var n = v.name || '', q = 0;
+    if (/natural|neural|wavenet|studio|journey|premium|enhanced/i.test(n)) q += 30;
+    if (/online/i.test(n)) q += 10;
+    if (/google/i.test(n)) q += 12;
+    if (v.localService === false) q += 4;
+    return q;
+  }
+  function rankedVoices(voices, lang) {
+    var tags = VOICE_TAGS[lang] || ['en'];
+    var out = [];
+    voices.forEach(function (v) {
+      if (NOVELTY.test(v.name || '')) return;
+      var vl = (v.lang || '').toLowerCase().replace('_', '-');
+      var idx = tags.findIndex(function (tg) { tg = tg.toLowerCase(); return vl === tg || vl.indexOf(tg + '-') === 0; });
+      if (idx < 0) return;
+      out.push({ v: v, score: (tags.length - idx) * 20 + voiceQuality(v) });
+    });
+    return out.sort(function (a, b) { return b.score - a.score; }).map(function (x) { return x.v; });
+  }
+  function voiceGroup(lang) { return lang === 'pcm' || lang === 'tiv' ? 'en' : lang; }
+  function savedVoice(group) { return store('aivd.voice.' + group) || ''; }
+  function saveVoice(group, name) { store('aivd.voice.' + group, name || ''); }
+  function pickVoice(voices, lang) {
+    var list = rankedVoices(voices, lang);
+    var want = savedVoice(voiceGroup(lang));
+    return (want && list.find(function (v) { return v.name === want; })) || list[0] || null;
+  }
+  function shortVoiceName(v) {
+    return String(v.name).replace(/^Microsoft\s+/, '').replace(/\s*-\s*English\s*\(([^)]+)\)/, ' ($1)').replace(/\s+/g, ' ').trim();
+  }
+  // Voice menu: voices for the answer's language, or English voices when the device has none.
+  function fillVoiceMenu(sel, lang) {
+    loadVoices().then(function (voices) {
+      var list = rankedVoices(voices, lang), group = voiceGroup(lang);
+      if (!list.length) { list = rankedVoices(voices, 'en'); group = 'en'; }
+      sel.setAttribute('data-group', group);
+      var want = savedVoice(group);
+      sel.innerHTML = '<option value="">' + esc(t('bestVoice', lang)) + (list[0] ? ' · ' + esc(shortVoiceName(list[0])) : '') + '</option>' +
+        list.slice(0, 15).map(function (v) { return '<option value="' + esc(v.name) + '"' + (v.name === want ? ' selected' : '') + '>' + esc(shortVoiceName(v)) + '</option>'; }).join('');
+      sel.parentNode.hidden = !list.length;
+    });
+  }
+  var RATES = { slow: 0.75, normal: 1.0, fast: 1.3 };
+  var speechRate = (function () { var r = store('aivd.rate'); return RATES[r] ? r : 'normal'; })();
+  function setRate(k) {
+    speechRate = RATES[k] ? k : 'normal';
+    store('aivd.rate', speechRate);
+    document.querySelectorAll('.speed button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-rate') === speechRate)); });
+  }
+  function restartIfSpeaking(card, r) {
+    if (!speaking || speaking.card !== card) return;
+    var from = speaking.idx || 0;
+    stopSpeech();
+    startSpeech(card, r, from);
+  }
+
+  // Make citations sound natural: "s. 47(3)" -> "section 47, subsection 3", "para. 26(b)" -> "paragraph 26 b".
+  function speakable(text) {
+    return String(text || '')
+      .replace(/\bs\.\s*(\d+[A-Z]?)\((\d+)\)/g, 'section $1, subsection $2')
+      .replace(/\bs\.\s*(\d+[A-Z]?)/g, 'section $1')
+      .replace(/\bparas?\.\s*(\d+)\(([a-z])\)/g, 'paragraph $1 $2')
+      .replace(/\bparas?\.\s*(\d+)/g, 'paragraph $1')
+      .replace(/\bp\.\s*(\d+)/g, 'page $1')
+      .replace(/…/g, ' ')
+      .replace(/₦\s?([\d,]+)/g, '$1 naira');
+  }
+  function speechText(r, L) {
+    var parts = [r.text];
+    var src = (r.citations && r.citations[0]) || (r.guidance && r.guidance[0]);
+    if (src) parts.push(t('sources', L) + ': ' + src.label + '. ' + src.excerpt);
+    if (r.caveat) parts.push(r.caveat);
+    return speakable(parts.join(' \n '));
+  }
+  function chunks(text) {
+    // Some browsers stop long utterances early, so speak sentence by sentence.
+    var out = [];
+    text.split(/(?<=[.!?;:])\s+|\n/).forEach(function (sentence) {
+      sentence = sentence.trim();
+      while (sentence.length > 220) {
+        var cut = sentence.lastIndexOf(',', 220); if (cut < 80) cut = sentence.lastIndexOf(' ', 220);
+        out.push(sentence.slice(0, cut + 1)); sentence = sentence.slice(cut + 1).trim();
+      }
+      if (sentence) out.push(sentence);
+    });
+    return out;
+  }
+  function stopSpeech() {
+    speechSynthesis.cancel();
+    if (speaking) {
+      speaking.btn.setAttribute('aria-pressed', 'false');
+      speaking.btn.textContent = '🔊 ' + t('listen', speaking.lang);
+      speaking = null;
+    }
+  }
+  function toggleSpeech(card, r) {
+    var wasMe = speaking && speaking.card === card;
+    stopSpeech();
+    if (!wasMe) startSpeech(card, r, 0);
+  }
+  function startSpeech(card, r, from) {
+    var btn = card.querySelector('.listen-btn'), note = card.querySelector('.listen-note');
+    loadVoices().then(function (voices) {
+      var L = r.lang, voice = pickVoice(voices, L), rr = r, readEnglish = false;
+      note.textContent = '';
+      if (!voice && L !== 'en' && L !== 'pcm') {
+        // No voice for this language on the device: read the English version instead.
+        rr = engine.ask(r.question, { lang: 'en' });
+        readEnglish = true;
+        voice = pickVoice(voices, 'en');
+        note.textContent = t('noVoice', L).replace('{lang}', langName(L));
+      }
+      var parts = chunks(speechText(rr, readEnglish ? 'en' : L));
+      var me = { card: card, btn: btn, lang: L, idx: from };
+      speaking = me;
+      btn.setAttribute('aria-pressed', 'true');
+      btn.textContent = '■ ' + t('stop', L);
+      parts.slice(from).forEach(function (part, j) {
+        var i = from + j;
+        var u = new SpeechSynthesisUtterance(part);
+        if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-NG';
+        u.rate = RATES[speechRate];
+        u.onstart = function () { if (speaking === me) me.idx = i; };
+        if (i === parts.length - 1) u.onend = function () { if (speaking === me) stopSpeech(); };
+        u.onerror = function (e) { if (speaking === me && e.error !== 'interrupted' && e.error !== 'canceled') stopSpeech(); };
+        speechSynthesis.speak(u);
+      });
+    });
+  }
+  window.addEventListener('pagehide', function () { if (TTS) speechSynthesis.cancel(); });
+
+  // ---------- flag for review ----------
+  function openFlagForm(card, r) {
+    if (card.querySelector('.flagform')) return;
+    var L = r.lang;
+    var f = document.createElement('form');
+    f.className = 'flagform';
+    f.innerHTML = '<label>' + esc(t('reason', L)) + '<select name="reason">' + t('reasons', L).map(function (x) { return '<option>' + esc(x) + '</option>'; }).join('') + '</select></label>' +
+      '<label>' + esc(t('note', L)) + '<textarea name="note" rows="2" maxlength="1000"></textarea></label>' +
+      '<div class="actions" style="margin:0"><button class="btn primary" type="submit">' + esc(t('submit', L)) + '</button><button class="btn" type="button" data-cancel>' + esc(t('cancel', L)) + '</button></div>';
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var rec = AIVD.makeFlagRecord(r, f.note.value);
+      rec.category = f.reason.value;
+      rec.corpus = AIVD_META.corpus;
+      var flags = store(FLAG_KEY) || [];
+      flags.push(rec);
+      store(FLAG_KEY, flags);
+      updateCount();
+      var btn = card.querySelector('.flagbtn'); if (btn) btn.disabled = true;
+      f.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+      sendFlag(rec).then(function (shared) {
+        f.outerHTML = '<p class="flagged">⚑ ' + esc(t(shared ? 'flaggedShared' : 'flagged', L)) + ' · ' + esc(rec.id) + '</p>';
+      });
+    });
+    f.querySelector('[data-cancel]').addEventListener('click', function () { f.remove(); });
+    card.appendChild(f);
+    f.reason.focus();
+  }
+
+  // Shared review queue: when config.js has Supabase settings, flags are also
+  // inserted into the "flags" table (insert-only for the public; see supabase/schema.sql).
+  var CFG = window.AIVD_CONFIG || {};
+  // Legacy anon keys are JWTs ("eyJ…") and go in both headers; new publishable
+  // keys ("sb_publishable_…") go in apikey only.
+  function supabaseHeaders(key) {
+    var h = { 'Content-Type': 'application/json', apikey: key, Prefer: 'return=minimal' };
+    if (/^eyJ/.test(key)) h.Authorization = 'Bearer ' + key;
+    return h;
+  }
+
+  var SHARED = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
+  function supaInsert(table, row) {
+    if (!SHARED) return Promise.resolve(false);
+    return fetch(CFG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/' + table, {
+      method: 'POST',
+      headers: supabaseHeaders(CFG.supabaseAnonKey),
+      body: JSON.stringify(row)
+    }).then(function (res) { return res.ok; }).catch(function () { return false; });
+  }
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+      var v = Math.random() * 16 | 0; return (c === 'x' ? v : (v & 3 | 8)).toString(16);
+    });
+  }
+  // Anonymous question log: the question and how AIVD answered it. No names, accounts or IPs.
+  function logQuestion(r) {
+    return supaInsert('questions', {
+      id: r._qid, question: r.question.slice(0, 600), lang: r.lang, type: r.type,
+      basis: r.basis || null, reason: r.reason || null,
+      citations: (r.citations || []).concat(r.guidance || []).slice(0, 10).map(function (c) { return c.label; }),
+      corpus: AIVD_META.corpus
+    });
+  }
+  function sendFeedback(r, rating) {
+    return supaInsert('feedback', { question_id: r._qid, rating: rating, question: r.question.slice(0, 600), lang: r.lang, type: r.type });
+  }
+
+  function sendFlag(rec) {
+    if (!SHARED) return Promise.resolve(false);
+    return supaInsert('flags', {
+      id: rec.id, flagged_at: rec.flaggedAt, category: rec.category, note: rec.note,
+      question: rec.question, lang: rec.lang, type: rec.type, reason: rec.reason,
+      answer: rec.answer, citations: rec.citations, corpus: rec.corpus
+    });
+  }
+
+  function updateCount() { $('queueCount').textContent = (store(FLAG_KEY) || []).length; }
+
+  $('queueBtn').addEventListener('click', function () {
+    var flags = store(FLAG_KEY) || [];
+    $('queueList').innerHTML = flags.length ? flags.slice().reverse().map(function (f) {
+      return '<div class="flagitem"><strong>' + esc(f.category || 'Flag') + '</strong> <span class="muted">· ' + esc(f.flaggedAt.replace('T', ' ').slice(0, 16)) + ' · ' + esc(f.type) + '</span><br>' +
+        esc(f.question) + (f.note ? '<br><span class="muted">' + esc(f.note) + '</span>' : '') + '</div>';
+    }).join('') : '<p class="muted">' + esc(t('empty')) + '</p>';
+    $('queueDlg').showModal();
+  });
+  $('queueClose').addEventListener('click', function () { $('queueDlg').close(); });
+  $('queueClear').addEventListener('click', function () { if (confirm('Delete all flags stored in this browser?')) { store(FLAG_KEY, []); updateCount(); $('queueDlg').close(); } });
+  $('queueExport').addEventListener('click', function () {
+    var data = JSON.stringify({ exportedAt: new Date().toISOString(), corpus: AIVD_META, flags: store(FLAG_KEY) || [] }, null, 2);
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+    a.download = 'aivd-flags-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  // ---------- offline (service worker) ----------
+  // After the first visit AIVD works without a connection: answers come from files on the phone.
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+  function updateOnline() {
+    var off = navigator.onLine === false;
+    $('offlineNotice').hidden = !off;
+    $('offlineNotice').textContent = off ? t('offline') : '';
+    if ($('micBtn')) $('micBtn').disabled = off;
+  }
+  window.addEventListener('online', updateOnline);
+  window.addEventListener('offline', updateOnline);
+
+  // ---------- init ----------
+  var saved = store(LANG_KEY);
+  setLang(saved && (saved === 'auto' || LANG_BY[saved]) ? saved : 'auto');
+  updateCount();
+  $('privacyNote').hidden = !SHARED;
+  updateOnline();
+  var qs = new URLSearchParams(location.search).get('q');
+  if (qs) ask(qs);
+})();
+</script>
+</body>
+</html>

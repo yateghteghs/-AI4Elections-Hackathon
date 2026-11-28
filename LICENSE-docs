@@ -1,0 +1,15 @@
+Documentation and data created by the AI Voter Desk team (Index Prima), including the files in docs/,
+the README files, ai4elections-prototype/tests/questions.json, data/keywords.json, data/summaries.json,
+data/proofread.json and the interface translations, are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+Copyright (c) 2026 Index Prima (AI Voter Desk team).
+
+Not covered by this licence:
+- The Electoral Act 2026 and INEC documents quoted in data/provisions.js and data/guidelines.js are public
+  documents of the Independent National Electoral Commission (INEC), reproduced verbatim for reference.
+- ai4elections-prototype/tests/heldout/voter_info_faq_multilingual.csv is from the #AI4Elections Hackathon
+  repository (Rise Networks AI Labs), licensed CC BY 4.0 by its authors.
+- The N-ATLaS speech recognition models used by asr-space/ are subject to the N-ATLaS terms of use
+  (Awarri Technologies and the Federal Government of Nigeria); they are downloaded at run time, not distributed here.

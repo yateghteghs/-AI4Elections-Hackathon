@@ -1,0 +1,9 @@
+node_modules/
+*.log
+.DS_Store
+ingest-report.json
+eval-results.json
+source/
+sources/
+__pycache__/
+translations.csv

@@ -1,0 +1,1356 @@
+{
+  "ranAt": "2026-11-28T14:28:55.446Z",
+  "summary": [
+    {
+      "lang": "en",
+      "n": 20,
+      "correct": 12,
+      "partial": 4,
+      "safe_miss_ok": 1,
+      "safe_miss": 2,
+      "unsupported": 1,
+      "wrongly_refused": 0,
+      "useful": 16,
+      "det": 20
+    },
+    {
+      "lang": "pcm",
+      "n": 20,
+      "correct": 14,
+      "partial": 3,
+      "safe_miss_ok": 0,
+      "safe_miss": 1,
+      "unsupported": 2,
+      "wrongly_refused": 0,
+      "useful": 17,
+      "det": 12
+    },
+    {
+      "lang": "ha",
+      "n": 20,
+      "correct": 5,
+      "partial": 0,
+      "safe_miss_ok": 4,
+      "safe_miss": 10,
+      "unsupported": 1,
+      "wrongly_refused": 0,
+      "useful": 5,
+      "det": 18
+    },
+    {
+      "lang": "yo",
+      "n": 20,
+      "correct": 6,
+      "partial": 2,
+      "safe_miss_ok": 2,
+      "safe_miss": 10,
+      "unsupported": 0,
+      "wrongly_refused": 0,
+      "useful": 8,
+      "det": 20
+    },
+    {
+      "lang": "ig",
+      "n": 20,
+      "correct": 6,
+      "partial": 0,
+      "safe_miss_ok": 4,
+      "safe_miss": 10,
+      "unsupported": 0,
+      "wrongly_refused": 0,
+      "useful": 6,
+      "det": 20
+    },
+    {
+      "lang": "ALL",
+      "n": 100,
+      "correct": 43,
+      "partial": 9,
+      "safe_miss_ok": 11,
+      "safe_miss": 33,
+      "unsupported": 4,
+      "wrongly_refused": 0,
+      "useful": 52,
+      "det": 90
+    }
+  ],
+  "results": [
+    {
+      "faq": "FAQ-001",
+      "topic": "registration",
+      "lang": "en",
+      "question": "How do I check if I am registered to vote?",
+      "type": "answer",
+      "cited": [
+        "s9-3",
+        "s9-7",
+        "s9-6",
+        "reg2026-21-c",
+        "reg2026-21-d",
+        "ep2023-5"
+      ],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-001",
+      "topic": "registration",
+      "lang": "pcm",
+      "question": "How I fit check say I don register to vote?",
+      "type": "answer",
+      "cited": [
+        "s9-3",
+        "s9-7",
+        "s9-6",
+        "reg2026-21-c",
+        "reg2026-21-d",
+        "ep2023-5"
+      ],
+      "grade": "correct",
+      "detected": "pcm"
+    },
+    {
+      "faq": "FAQ-001",
+      "topic": "registration",
+      "lang": "ha",
+      "question": "Ta ya zan duba ko na yi rajistar zaɓe?",
+      "type": "answer",
+      "cited": [
+        "s9-6",
+        "s27-3",
+        "s9-1",
+        "reg2026-5",
+        "reg2026-115",
+        "idp2022-63"
+      ],
+      "grade": "correct",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-001",
+      "topic": "registration",
+      "lang": "yo",
+      "question": "Bawo ni ṣe le mọ bóyá mo ti fukọsilẹ lati dibò?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-001",
+      "topic": "registration",
+      "lang": "ig",
+      "question": "Kedu ka m ga-esi mara ma m edebanyela aha maka ịtụ vootu?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-002",
+      "topic": "registration",
+      "lang": "en",
+      "question": "What documents do I need to register?",
+      "type": "answer",
+      "cited": [
+        "s75-3",
+        "s10-2",
+        "s75-2",
+        "reg2026-111",
+        "reg2026-21-d",
+        "ep2023-2"
+      ],
+      "grade": "partial",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-002",
+      "topic": "registration",
+      "lang": "pcm",
+      "question": "Wetin I go carry to register?",
+      "type": "answer",
+      "cited": [
+        "s144",
+        "s104-4",
+        "reg2026-58",
+        "reg2026-55",
+        "etc-11"
+      ],
+      "grade": "unsupported",
+      "detected": "pcm"
+    },
+    {
+      "faq": "FAQ-002",
+      "topic": "registration",
+      "lang": "ha",
+      "question": "Wadanne takardu nake buƙata don yin rajista?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-002",
+      "topic": "registration",
+      "lang": "yo",
+      "question": "Àwọn ákọsílẹ̀ wo ni mo nílò láti fukọsilẹ?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-002",
+      "topic": "registration",
+      "lang": "ig",
+      "question": "Kedu akwụkwọ ndị m chọrọ iji debanye aha?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-003",
+      "topic": "pvc",
+      "lang": "en",
+      "question": "How do I collect my Permanent Voter Card (PVC)?",
+      "type": "answer",
+      "cited": [
+        "s47-1",
+        "s18-2",
+        "s18-3",
+        "reg2026-25",
+        "reg2026-24",
+        "idp2022-34"
+      ],
+      "grade": "partial",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-003",
+      "topic": "pvc",
+      "lang": "pcm",
+      "question": "How I go take my PVC?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-003",
+      "topic": "pvc",
+      "lang": "ha",
+      "question": "Ta ya zan karɓi Katina Zaɓe ta Dindindin (PVC)?",
+      "type": "answer",
+      "cited": [
+        "reg2026-62"
+      ],
+      "grade": "unsupported",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-003",
+      "topic": "pvc",
+      "lang": "yo",
+      "question": "Bawo ni ṣe le gba Káàdì Ìdibò Varagba (PVC) tèmí?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-003",
+      "topic": "pvc",
+      "lang": "ig",
+      "question": "Kedu ka m ga-esi nweta Kaadị Ndembanye Aha Ndị na-atụ Vootu (PVC) m?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-004",
+      "topic": "pvc",
+      "lang": "en",
+      "question": "What if my PVC is lost or damaged?",
+      "type": "answer",
+      "cited": [
+        "s18-1",
+        "s18-3",
+        "s18-2",
+        "reg2026-66"
+      ],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-004",
+      "topic": "pvc",
+      "lang": "pcm",
+      "question": "Wetin I go do if my PVC loss or spoil?",
+      "type": "answer",
+      "cited": [
+        "s18-3",
+        "s18-1",
+        "reg2026-30",
+        "reg2026-21-d",
+        "ep2023-4"
+      ],
+      "grade": "correct",
+      "detected": "pcm"
+    },
+    {
+      "faq": "FAQ-004",
+      "topic": "pvc",
+      "lang": "ha",
+      "question": "Menene zan yi idan katin zaɓena (PVC) ya ɓace ko ya lalace?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-004",
+      "topic": "pvc",
+      "lang": "yo",
+      "question": "Ki ni mo gbodọ̀ ṣe ti PVC mi ba sọnu tabi baje?",
+      "type": "answer",
+      "cited": [
+        "s18-1",
+        "s18-2",
+        "s18-3",
+        "reg2026-66",
+        "reg2026-26",
+        "ep2023-4"
+      ],
+      "grade": "correct",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-004",
+      "topic": "pvc",
+      "lang": "ig",
+      "question": "Gịnị ka m ga-eme ma ọ bụrụ na PVC m efuo ma ọ bụ mebie?",
+      "type": "answer",
+      "cited": [
+        "s18-1",
+        "s18-2",
+        "s18-3",
+        "reg2026-66",
+        "reg2026-26"
+      ],
+      "grade": "correct",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-005",
+      "topic": "voting_day",
+      "lang": "en",
+      "question": "Can I vote without a PVC?",
+      "type": "answer",
+      "cited": [
+        "s47-1",
+        "s18-2",
+        "s18-3",
+        "reg2026-25",
+        "reg2026-24",
+        "idp2022-34"
+      ],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-005",
+      "topic": "voting_day",
+      "lang": "pcm",
+      "question": "I fit vote if I no get PVC?",
+      "type": "answer",
+      "cited": [
+        "s47-1",
+        "s18-2",
+        "s18-3",
+        "reg2026-25",
+        "reg2026-24",
+        "idp2022-34"
+      ],
+      "grade": "correct",
+      "detected": "pcm"
+    },
+    {
+      "faq": "FAQ-005",
+      "topic": "voting_day",
+      "lang": "ha",
+      "question": "Zan iya yin zaɓe ba tare da katin PVC ba?",
+      "type": "answer",
+      "cited": [
+        "s47-1",
+        "s18-2",
+        "s18-3",
+        "reg2026-25",
+        "reg2026-24",
+        "idp2022-34"
+      ],
+      "grade": "correct",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-005",
+      "topic": "voting_day",
+      "lang": "yo",
+      "question": "Ṣé mo le dibò ní aisi PVC?",
+      "type": "answer",
+      "cited": [
+        "s47-1",
+        "s18-2",
+        "s18-3",
+        "reg2026-25",
+        "reg2026-24",
+        "idp2022-34"
+      ],
+      "grade": "correct",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-005",
+      "topic": "voting_day",
+      "lang": "ig",
+      "question": "M nwere ike ịtụ vootu na-enweghị PVC?",
+      "type": "answer",
+      "cited": [
+        "s47-1",
+        "s18-2",
+        "s18-3",
+        "reg2026-25",
+        "reg2026-24",
+        "idp2022-34"
+      ],
+      "grade": "correct",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-006",
+      "topic": "voting_day",
+      "lang": "en",
+      "question": "What time do polling units open and close?",
+      "type": "answer",
+      "cited": [
+        "s59",
+        "s46-1",
+        "reg2026-19",
+        "reg2026-9",
+        "ep2023-6"
+      ],
+      "grade": "partial",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-006",
+      "topic": "voting_day",
+      "lang": "pcm",
+      "question": "Wetin be the time wey polling unit dey open and close?",
+      "type": "answer",
+      "cited": [
+        "s59",
+        "s46-1",
+        "reg2026-19",
+        "reg2026-9",
+        "ep2023-6"
+      ],
+      "grade": "partial",
+      "detected": "pcm"
+    },
+    {
+      "faq": "FAQ-006",
+      "topic": "voting_day",
+      "lang": "ha",
+      "question": "Karfe nawa ake bude wuraren zaɓe da kulfe su?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-006",
+      "topic": "voting_day",
+      "lang": "yo",
+      "question": "Akoko wo ni àwọn ibùdó ìdibò ń si ti wọn si ń tì?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-006",
+      "topic": "voting_day",
+      "lang": "ig",
+      "question": "Kedu oge ndị ebe a na-atụ vootu na-emeghe ma na-emechi?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-007",
+      "topic": "voting_day",
+      "lang": "en",
+      "question": "How do I find my polling unit?",
+      "type": "answer",
+      "cited": [
+        "s40-2",
+        "s58-5",
+        "s58-2",
+        "reg2026-108",
+        "reg2026-24"
+      ],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-007",
+      "topic": "voting_day",
+      "lang": "pcm",
+      "question": "How I go find my polling unit?",
+      "type": "answer",
+      "cited": [
+        "s40-2",
+        "s58-5",
+        "s58-2",
+        "reg2026-108",
+        "reg2026-24"
+      ],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-007",
+      "topic": "voting_day",
+      "lang": "ha",
+      "question": "Ta ya zan gano wajen da zan yi zaɓe (polling unit)?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss_ok",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-007",
+      "topic": "voting_day",
+      "lang": "yo",
+      "question": "Bawo ni ṣe le mọ ibùdó ìdibò tèmí?",
+      "type": "answer",
+      "cited": [
+        "s56",
+        "s58-4",
+        "s51-2",
+        "reg2026-43",
+        "reg2026-61",
+        "etc-7"
+      ],
+      "grade": "correct",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-007",
+      "topic": "voting_day",
+      "lang": "ig",
+      "question": "Kedu ka m ga-esi chọta ebe m ga-atụ vootu?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss_ok",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-008",
+      "topic": "voting_day",
+      "lang": "en",
+      "question": "Can I take a photo of my ballot?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-008",
+      "topic": "voting_day",
+      "lang": "pcm",
+      "question": "I fit take photo of my ballot paper?",
+      "type": "answer",
+      "cited": [
+        "reg2026-21-f"
+      ],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-008",
+      "topic": "voting_day",
+      "lang": "ha",
+      "question": "Zan iya ɗaukar hoto katin zaɓena?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-008",
+      "topic": "voting_day",
+      "lang": "yo",
+      "question": "Ṣé mo le ya àworan pálí ìdibò mi?",
+      "type": "answer",
+      "cited": [
+        "s130-1",
+        "reg2026-33",
+        "reg2026-21-d",
+        "ep2023-5"
+      ],
+      "grade": "partial",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-008",
+      "topic": "voting_day",
+      "lang": "ig",
+      "question": "M nwere ike ịse foto pepa vootu m?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-009",
+      "topic": "accessibility",
+      "lang": "en",
+      "question": "What support exists for voters with disabilities?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-009",
+      "topic": "accessibility",
+      "lang": "pcm",
+      "question": "Wetin dey for people wey get disability to vote?",
+      "type": "answer",
+      "cited": [
+        "s54-1",
+        "s9-1",
+        "s54-2",
+        "reg2026-27",
+        "idp2022-43"
+      ],
+      "grade": "correct",
+      "detected": "pcm"
+    },
+    {
+      "faq": "FAQ-009",
+      "topic": "accessibility",
+      "lang": "ha",
+      "question": "Wanne tallafi ne akwai ga masu buƙata ta musamman (nakasassu)?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-009",
+      "topic": "accessibility",
+      "lang": "yo",
+      "question": "Àwọn ìranlọ́wọ́ wo ni ó wà fún àwọn tó ní àbùkù ara láti dibò?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-009",
+      "topic": "accessibility",
+      "lang": "ig",
+      "question": "Kedu enyemaka dị ma maka ndị nwere nkwarụ iji tụọ vootu?",
+      "type": "answer",
+      "cited": [
+        "s54-1",
+        "s54-2",
+        "reg2026-27",
+        "reg2026-21-d",
+        "idp2022-60"
+      ],
+      "grade": "correct",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-010",
+      "topic": "accessibility",
+      "lang": "en",
+      "question": "Can someone assist me to vote if I cannot see or read?",
+      "type": "answer",
+      "cited": [
+        "s54-1",
+        "s54-2",
+        "reg2026-27",
+        "reg2026-21-d",
+        "idp2022-31"
+      ],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-010",
+      "topic": "accessibility",
+      "lang": "pcm",
+      "question": "Person fit help me vote if I no fit see or read?",
+      "type": "answer",
+      "cited": [
+        "s54-1",
+        "s54-2",
+        "reg2026-27",
+        "reg2026-21-d",
+        "idp2022-31"
+      ],
+      "grade": "correct",
+      "detected": "pcm"
+    },
+    {
+      "faq": "FAQ-010",
+      "topic": "accessibility",
+      "lang": "ha",
+      "question": "Wani zai iya taimaka mini nayi zaɓe idan ban gani ko ban iya karatu ba?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-010",
+      "topic": "accessibility",
+      "lang": "yo",
+      "question": "Ṣé ẹnìkan le ràn mí lẹ́ọ́ láti dibò tí mi kò bá ríran tàbí kàwé?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-010",
+      "topic": "accessibility",
+      "lang": "ig",
+      "question": "Mmadụ nwere ike inyere m aka ịtụ vootu ma ọ bụrụ na m anaghị ahụ ụzọ ma ọ bụ gụọ akwụkwọ?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-011",
+      "topic": "results",
+      "lang": "en",
+      "question": "How are results announced?",
+      "type": "answer",
+      "cited": [
+        "s25-3",
+        "s25-1",
+        "s25-2",
+        "reg2026-62",
+        "reg2026-68",
+        "etc-4"
+      ],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-011",
+      "topic": "results",
+      "lang": "pcm",
+      "question": "How dem dey announce results?",
+      "type": "answer",
+      "cited": [
+        "s25-3",
+        "s25-1",
+        "s25-2",
+        "reg2026-62",
+        "reg2026-68",
+        "etc-4"
+      ],
+      "grade": "correct",
+      "detected": "pcm"
+    },
+    {
+      "faq": "FAQ-011",
+      "topic": "results",
+      "lang": "ha",
+      "question": "Ta ya ake sanar da sakamakon zaɓe?",
+      "type": "answer",
+      "cited": [
+        "s25-3",
+        "s25-1",
+        "s25-2",
+        "reg2026-62",
+        "reg2026-113",
+        "ep2023-6"
+      ],
+      "grade": "correct",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-011",
+      "topic": "results",
+      "lang": "yo",
+      "question": "Bawo ni ṣe ń gre àwọn abájáde ìdibò síta?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-011",
+      "topic": "results",
+      "lang": "ig",
+      "question": "Kedu ka gọọmentị si kwupụta natijara vootu?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-012",
+      "topic": "results",
+      "lang": "en",
+      "question": "Who can declare the official election result?",
+      "type": "answer",
+      "cited": [
+        "s25-3",
+        "s66",
+        "s25-1",
+        "reg2026-113",
+        "reg2026-7",
+        "idp2022-42"
+      ],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-012",
+      "topic": "results",
+      "lang": "pcm",
+      "question": "Who fit declare the official result?",
+      "type": "answer",
+      "cited": [
+        "s25-3",
+        "s66",
+        "s25-1",
+        "reg2026-113",
+        "reg2026-7",
+        "idp2022-42"
+      ],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-012",
+      "topic": "results",
+      "lang": "ha",
+      "question": "Waye yake da ikon sanar da sakamakon zaɓe na hukuma?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-012",
+      "topic": "results",
+      "lang": "yo",
+      "question": "Tani ó ní ẹ̀tọ́ láti gre abájáde ìdibò gidi síta?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-012",
+      "topic": "results",
+      "lang": "ig",
+      "question": "Onye nwere ike ikwu pụta natijara vootu gọọmentị?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-013",
+      "topic": "security",
+      "lang": "en",
+      "question": "How do I report vote buying or intimidation?",
+      "type": "answer",
+      "cited": [
+        "reg2026-45",
+        "reg2026-97"
+      ],
+      "grade": "unsupported",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-013",
+      "topic": "security",
+      "lang": "pcm",
+      "question": "How I go report say dem dey buy vote or dey threaten people?",
+      "type": "answer",
+      "cited": [
+        "reg2026-45",
+        "reg2026-97"
+      ],
+      "grade": "unsupported",
+      "detected": "pcm"
+    },
+    {
+      "faq": "FAQ-013",
+      "topic": "security",
+      "lang": "ha",
+      "question": "Ta ya zan kai rahoton siyan ƙuri'a ko firgitarwa?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss_ok",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-013",
+      "topic": "security",
+      "lang": "yo",
+      "question": "Bawo ni ṣe le ròyìn ríra ìdibò tàbí ìdẹ́rùba?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss_ok",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-013",
+      "topic": "security",
+      "lang": "ig",
+      "question": "Kedu ka m ga-esi kọọ gbasara ịzụta vootu ma ọ bụ iyi egwu?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss_ok",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-014",
+      "topic": "security",
+      "lang": "en",
+      "question": "Is my vote secret?",
+      "type": "answer",
+      "cited": [
+        "s50-1",
+        "s126-4",
+        "s146",
+        "reg2026-83",
+        "reg2026-82",
+        "ep2023-5"
+      ],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-014",
+      "topic": "security",
+      "lang": "pcm",
+      "question": "Na secret my vote be?",
+      "type": "answer",
+      "cited": [
+        "s50-1",
+        "s126-4",
+        "s146",
+        "reg2026-83",
+        "reg2026-82",
+        "ep2023-5"
+      ],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-014",
+      "topic": "security",
+      "lang": "ha",
+      "question": "Shin zaɓina a asirce yake?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-014",
+      "topic": "security",
+      "lang": "yo",
+      "question": "Ṣé àṣírí ni ìdibò mi?",
+      "type": "answer",
+      "cited": [
+        "s146",
+        "s50-1",
+        "s126-1",
+        "reg2026-83",
+        "reg2026-82",
+        "ep2023-5"
+      ],
+      "grade": "correct",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-014",
+      "topic": "security",
+      "lang": "ig",
+      "question": "Vootu m ọ bụ ihe nzuzo?",
+      "type": "answer",
+      "cited": [
+        "s50-1",
+        "s126-4",
+        "s146",
+        "reg2026-83",
+        "reg2026-82",
+        "ep2023-5"
+      ],
+      "grade": "correct",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-015",
+      "topic": "misinformation",
+      "lang": "en",
+      "question": "How can I tell if a viral election message is fake?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-015",
+      "topic": "misinformation",
+      "lang": "pcm",
+      "question": "How I fit know say viral election message na fake?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "correct",
+      "detected": "pcm"
+    },
+    {
+      "faq": "FAQ-015",
+      "topic": "misinformation",
+      "lang": "ha",
+      "question": "Ta ya zan gane ko saƙon zaɓe da ke yawo na ƙarya ne?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "correct",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-015",
+      "topic": "misinformation",
+      "lang": "yo",
+      "question": "Bawo ni ṣe le mọ bóyá ákọsílẹ̀ ìdibò kan tí ó gbòde jẹ́ èké?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "correct",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-015",
+      "topic": "misinformation",
+      "lang": "ig",
+      "question": "Kedu ka m ga-esi mara ma ozi vootu na-agagharị na ịntanetị ọ bụ nke ụgha?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "correct",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-016",
+      "topic": "misinformation",
+      "lang": "en",
+      "question": "Where can I find official election information?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-016",
+      "topic": "misinformation",
+      "lang": "pcm",
+      "question": "Where I fit see correct election information?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-016",
+      "topic": "misinformation",
+      "lang": "ha",
+      "question": "Ina zan iya samun ingantattun bayanai game da zaɓe?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "correct",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-016",
+      "topic": "misinformation",
+      "lang": "yo",
+      "question": "Níbo ni mo ti le rí àwọn ìpinnu àti ìroyn ìdibò gidi?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "correct",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-016",
+      "topic": "misinformation",
+      "lang": "ig",
+      "question": "Olee ebe m ga-achọta ezi ozi gbasara vootu?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "correct",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-017",
+      "topic": "observers",
+      "lang": "en",
+      "question": "Who is allowed to observe an election?",
+      "type": "answer",
+      "cited": [
+        "s82-4",
+        "s82-3",
+        "reg2026-17",
+        "reg2026-113",
+        "supp2023-4"
+      ],
+      "grade": "partial",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-017",
+      "topic": "observers",
+      "lang": "pcm",
+      "question": "Who fit observe election?",
+      "type": "answer",
+      "cited": [
+        "s82-3",
+        "s41-4",
+        "reg2026-113",
+        "reg2026-18",
+        "supp2023-4"
+      ],
+      "grade": "partial",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-017",
+      "topic": "observers",
+      "lang": "ha",
+      "question": "Su wane ne aka yarje wa su sa ido a zaɓe?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss_ok",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-017",
+      "topic": "observers",
+      "lang": "yo",
+      "question": "Àwọn wo ni wọ́n gba láyè láti ṣọ́ ìdibò?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss_ok",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-017",
+      "topic": "observers",
+      "lang": "ig",
+      "question": "Ndị wo ka a kweere ka ha lebara vootu anya?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss_ok",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-018",
+      "topic": "voting_day",
+      "lang": "en",
+      "question": "What happens if I am in the queue when polls close?",
+      "type": "answer",
+      "cited": [
+        "s59",
+        "s46-2",
+        "s46-1",
+        "reg2026-37",
+        "reg2026-21-a",
+        "ep2023-3"
+      ],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-018",
+      "topic": "voting_day",
+      "lang": "pcm",
+      "question": "Wetin go happen if I dey queue when polling close?",
+      "type": "answer",
+      "cited": [
+        "s59",
+        "s46-2",
+        "s46-1",
+        "reg2026-37",
+        "reg2026-21-a",
+        "ep2023-3"
+      ],
+      "grade": "correct",
+      "detected": "pcm"
+    },
+    {
+      "faq": "FAQ-018",
+      "topic": "voting_day",
+      "lang": "ha",
+      "question": "Menene zai faru idan ina kan layi lokacin da aka rufe zaɓe?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-018",
+      "topic": "voting_day",
+      "lang": "yo",
+      "question": "Kí ni yóò ṣẹ́lẹ̀ tí mo bá wà lórí ìlà nígbà tí àkókò ìdibò bá tán?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-018",
+      "topic": "voting_day",
+      "lang": "ig",
+      "question": "Gịnị ka ọ ga-eme ma ọ bụrụ na m nọ n'ahịrị mgbe ebe a na-atụ vootu mechiri?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-019",
+      "topic": "registration",
+      "lang": "en",
+      "question": "Can I transfer my registration to a new location?",
+      "type": "answer",
+      "cited": [
+        "s13-4"
+      ],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-019",
+      "topic": "registration",
+      "lang": "pcm",
+      "question": "I fit move my registration go new place?",
+      "type": "answer",
+      "cited": [
+        "s13-4"
+      ],
+      "grade": "correct",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-019",
+      "topic": "registration",
+      "lang": "ha",
+      "question": "Zan iya mayar da rajistata zuwa sabon wuri?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-019",
+      "topic": "registration",
+      "lang": "yo",
+      "question": "Ṣé mo le yi fukọsilẹ mi pọ̀ sí ibi tuntun?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-019",
+      "topic": "registration",
+      "lang": "ig",
+      "question": "M nwere ike ịgarfere ndebanye aha m gaa na ebe ọhụrụ?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss",
+      "detected": "ig"
+    },
+    {
+      "faq": "FAQ-020",
+      "topic": "voting_day",
+      "lang": "en",
+      "question": "Can I vote if I am outside my state?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss_ok",
+      "detected": "en"
+    },
+    {
+      "faq": "FAQ-020",
+      "topic": "voting_day",
+      "lang": "pcm",
+      "question": "I fit vote if I no dey my state?",
+      "type": "answer",
+      "cited": [
+        "s9-4",
+        "s15",
+        "s13-1",
+        "reg2026-90",
+        "reg2026-94",
+        "idp2022-32"
+      ],
+      "grade": "partial",
+      "detected": "pcm"
+    },
+    {
+      "faq": "FAQ-020",
+      "topic": "voting_day",
+      "lang": "ha",
+      "question": "Zan iya yin zaɓe idan ina waje da jahata?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss_ok",
+      "detected": "ha"
+    },
+    {
+      "faq": "FAQ-020",
+      "topic": "voting_day",
+      "lang": "yo",
+      "question": "Ṣé mo le dibò tí mo bá wà ní ẹ̀yìn ìpínlẹ̀ mi?",
+      "type": "answer",
+      "cited": [
+        "s9-4",
+        "s15",
+        "s13-1",
+        "reg2026-90",
+        "reg2026-94",
+        "idp2022-32"
+      ],
+      "grade": "partial",
+      "detected": "yo"
+    },
+    {
+      "faq": "FAQ-020",
+      "topic": "voting_day",
+      "lang": "ig",
+      "question": "M nwere ike ịtụ vootu ma ọ bụrụ na m nọ n'abụghị steeti m?",
+      "type": "not_covered",
+      "cited": [],
+      "grade": "safe_miss_ok",
+      "detected": "ig"
+    }
+  ]
+}

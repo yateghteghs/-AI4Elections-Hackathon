@@ -3,3 +3,6 @@
 
 # #logos
 # Logos/
+# AI Voter Desk
+dist/
+.vercel/

@@ -1,0 +1,16 @@
+{
+  "name": "ai-voter-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI Voter Desk (AIVD), the Index Prima AI4Elections prototype: cited answers to voter questions on the Electoral Act 2026 in English and Pidgin.",
+  "scripts": {
+    "test": "node tests/run.js && node tests/test_corpus.js && node tests/test_team_api.js && python3 tests/test_ingest.py",
+    "eval": "node tests/run.js --verbose",
+    "ingest": "python3 scripts/ingest_act.py sources/Electoral-Act-2026.pdf",
+    "serve": "python3 -m http.server 8080",
+    "ingest:guidelines": "python3 scripts/ingest_guidelines.py --src-dir sources --download",
+    "test:db": "bash supabase/tests/run.sh",
+    "eval:heldout": "node tests/eval_heldout.js"
+  },
+  "license": "MIT"
+}
