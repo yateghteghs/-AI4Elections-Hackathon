@@ -70,7 +70,9 @@
   .listen { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; }
   .listen-btn { font-size: 14px; }
   .listen-btn[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
-  .listen-note { font-size: 12px; }
+  .listen-note { font-size: 12px; flex-basis: 100%; }
+  .listen .seg button { padding: 5px 10px; font-size: 13px; }
+  .voicepick select { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 5px 10px; font-size: 13px; max-width: 220px; text-overflow: ellipsis; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .chip { border: 1px dashed var(--border); background: transparent; border-radius: 999px; padding: 4px 10px; font-size: 13px; cursor: pointer; color: var(--muted); text-align: left; }
   .chip:hover { color: var(--text); border-style: solid; }
@@ -225,6 +227,7 @@
       privacyMore: 'How we handle questions', privacyLink: 'Privacy notice', termsLink: 'Terms of use', reviewerLink: 'Reviewer sign-in',
       language: 'Language', auto: 'Auto-detect', draftTag: 'Draft translation',
       listen: 'Listen', stop: 'Stop', noVoice: 'This device has no {lang} voice, so the English version is being read.',
+      speed: 'Reading speed', slow: 'Slow', normal: 'Normal', fast: 'Fast', voice: 'Voice', bestVoice: 'Best voice',
       draftNotice: 'This translation is a draft and is being checked by native speakers. Quoted law stays in English.'
     },
     pcm: {
@@ -248,6 +251,7 @@
       privacyMore: 'How we dey handle questions', privacyLink: 'Privacy notice', termsLink: 'Terms of use', reviewerLink: 'Reviewer sign-in',
       language: 'Language', auto: 'Auto-detect', draftTag: 'Draft Pidgin',
       listen: 'Listen', stop: 'Stop', noVoice: 'Dis phone no get {lang} voice, so we dey read di English one.',
+      speed: 'How fast e go read', slow: 'Slow', normal: 'Normal', fast: 'Fast', voice: 'Voice', bestVoice: 'Best voice',
       draftNotice: 'Dis Pidgin na draft; people wey sabi Pidgin well-well dey check am. Di law wey we quote dey for English.'
     }
   };
@@ -350,7 +354,11 @@
     html += '</div>';
     html += '<p class="answer-text">' + esc(r.text) + '</p>';
     if (r.caveat) html += '<p class="caveat">' + esc(r.caveat) + '</p>';
-    if (TTS) html += '<div class="listen"><button type="button" class="btn listen-btn" aria-pressed="false">🔊 ' + esc(t('listen', L)) + '</button><span class="listen-note muted" aria-live="polite"></span></div>';
+    if (TTS) html += '<div class="listen"><button type="button" class="btn listen-btn" aria-pressed="false">🔊 ' + esc(t('listen', L)) + '</button>' +
+      '<span class="seg speed" role="group" aria-label="' + esc(t('speed', L)) + '">' +
+      ['slow', 'normal', 'fast'].map(function (k) { return '<button type="button" data-rate="' + k + '" aria-pressed="' + (speechRate === k) + '">' + esc(t(k, L)) + '</button>'; }).join('') + '</span>' +
+      '<label class="voicepick"><span class="sr">' + esc(t('voice', L)) + '</span><select class="voice-sel" aria-label="' + esc(t('voice', L)) + '"><option value="">' + esc(t('bestVoice', L)) + '</option></select></label>' +
+      '<span class="listen-note muted" aria-live="polite"></span></div>';
 
     function citeTags(c) {
       var tags = '';
@@ -408,7 +416,15 @@
     card.innerHTML = html;
     card.querySelector('.flagbtn').addEventListener('click', function () { openFlagForm(card, r); });
     var lb = card.querySelector('.listen-btn');
-    if (lb) lb.addEventListener('click', function () { toggleSpeech(card, r); });
+    if (lb) {
+      lb.addEventListener('click', function () { toggleSpeech(card, r); });
+      card.querySelectorAll('.speed button').forEach(function (b) {
+        b.addEventListener('click', function () { setRate(b.getAttribute('data-rate')); restartIfSpeaking(card, r); });
+      });
+      var vs = card.querySelector('.voice-sel');
+      fillVoiceMenu(vs, r.lang);
+      vs.addEventListener('change', function () { saveVoice(vs.getAttribute('data-group'), vs.value); restartIfSpeaking(card, r); });
+    }
     card.querySelectorAll('.rate').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var rating = +btn.getAttribute('data-rating');
@@ -442,15 +458,67 @@
       setTimeout(done, 1200);
     });
   }
-  function pickVoice(voices, lang) {
-    var tags = VOICE_TAGS[lang] || ['en'];
-    for (var i = 0; i < tags.length; i++) {
-      var tag = tags[i].toLowerCase();
-      var hit = voices.find(function (v) { var vl = (v.lang || '').toLowerCase().replace('_', '-'); return vl === tag || vl.indexOf(tag + '-') === 0; });
-      if (hit) return hit;
-    }
-    return null;
+  // Rank voices: language match first (in VOICE_TAGS order), then quality. Natural/neural/online
+  // voices (e.g. Microsoft "Online (Natural)", Google, Apple "Enhanced/Premium") sound far better
+  // than older local voices; novelty voices are skipped.
+  var NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|deranged|hysterical|pipe organ/i;
+  function voiceQuality(v) {
+    var n = v.name || '', q = 0;
+    if (/natural|neural|wavenet|studio|journey|premium|enhanced/i.test(n)) q += 30;
+    if (/online/i.test(n)) q += 10;
+    if (/google/i.test(n)) q += 12;
+    if (v.localService === false) q += 4;
+    return q;
   }
+  function rankedVoices(voices, lang) {
+    var tags = VOICE_TAGS[lang] || ['en'];
+    var out = [];
+    voices.forEach(function (v) {
+      if (NOVELTY.test(v.name || '')) return;
+      var vl = (v.lang || '').toLowerCase().replace('_', '-');
+      var idx = tags.findIndex(function (tg) { tg = tg.toLowerCase(); return vl === tg || vl.indexOf(tg + '-') === 0; });
+      if (idx < 0) return;
+      out.push({ v: v, score: (tags.length - idx) * 20 + voiceQuality(v) });
+    });
+    return out.sort(function (a, b) { return b.score - a.score; }).map(function (x) { return x.v; });
+  }
+  function voiceGroup(lang) { return lang === 'pcm' || lang === 'tiv' ? 'en' : lang; }
+  function savedVoice(group) { return store('aivd.voice.' + group) || ''; }
+  function saveVoice(group, name) { store('aivd.voice.' + group, name || ''); }
+  function pickVoice(voices, lang) {
+    var list = rankedVoices(voices, lang);
+    var want = savedVoice(voiceGroup(lang));
+    return (want && list.find(function (v) { return v.name === want; })) || list[0] || null;
+  }
+  function shortVoiceName(v) {
+    return String(v.name).replace(/^Microsoft\s+/, '').replace(/\s*-\s*English\s*\(([^)]+)\)/, ' ($1)').replace(/\s+/g, ' ').trim();
+  }
+  // Voice menu: voices for the answer's language, or English voices when the device has none.
+  function fillVoiceMenu(sel, lang) {
+    loadVoices().then(function (voices) {
+      var list = rankedVoices(voices, lang), group = voiceGroup(lang);
+      if (!list.length) { list = rankedVoices(voices, 'en'); group = 'en'; }
+      sel.setAttribute('data-group', group);
+      var want = savedVoice(group);
+      sel.innerHTML = '<option value="">' + esc(t('bestVoice', lang)) + (list[0] ? ' · ' + esc(shortVoiceName(list[0])) : '') + '</option>' +
+        list.slice(0, 15).map(function (v) { return '<option value="' + esc(v.name) + '"' + (v.name === want ? ' selected' : '') + '>' + esc(shortVoiceName(v)) + '</option>'; }).join('');
+      sel.parentNode.hidden = !list.length;
+    });
+  }
+  var RATES = { slow: 0.75, normal: 1.0, fast: 1.3 };
+  var speechRate = (function () { var r = store('aivd.rate'); return RATES[r] ? r : 'normal'; })();
+  function setRate(k) {
+    speechRate = RATES[k] ? k : 'normal';
+    store('aivd.rate', speechRate);
+    document.querySelectorAll('.speed button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-rate') === speechRate)); });
+  }
+  function restartIfSpeaking(card, r) {
+    if (!speaking || speaking.card !== card) return;
+    var from = speaking.idx || 0;
+    stopSpeech();
+    startSpeech(card, r, from);
+  }
+
   // Make citations sound natural: "s. 47(3)" -> "section 47, subsection 3", "para. 26(b)" -> "paragraph 26 b".
   function speakable(text) {
     return String(text || '')
@@ -491,31 +559,35 @@
     }
   }
   function toggleSpeech(card, r) {
-    var btn = card.querySelector('.listen-btn'), note = card.querySelector('.listen-note');
     var wasMe = speaking && speaking.card === card;
     stopSpeech();
-    if (wasMe) return;
+    if (!wasMe) startSpeech(card, r, 0);
+  }
+  function startSpeech(card, r, from) {
+    var btn = card.querySelector('.listen-btn'), note = card.querySelector('.listen-note');
     loadVoices().then(function (voices) {
-      var L = r.lang, voice = pickVoice(voices, L), rr = r, speakLang = L;
+      var L = r.lang, voice = pickVoice(voices, L), rr = r, readEnglish = false;
       note.textContent = '';
       if (!voice && L !== 'en' && L !== 'pcm') {
         // No voice for this language on the device: read the English version instead.
         rr = engine.ask(r.question, { lang: 'en' });
-        speakLang = 'en';
+        readEnglish = true;
         voice = pickVoice(voices, 'en');
         note.textContent = t('noVoice', L).replace('{lang}', langName(L));
       }
-      var text = speechText(rr, speakLang === 'en' && L !== 'en' && L !== 'pcm' ? 'en' : L);
-      var parts = chunks(text);
-      speaking = { card: card, btn: btn, lang: L };
+      var parts = chunks(speechText(rr, readEnglish ? 'en' : L));
+      var me = { card: card, btn: btn, lang: L, idx: from };
+      speaking = me;
       btn.setAttribute('aria-pressed', 'true');
       btn.textContent = '■ ' + t('stop', L);
-      parts.forEach(function (part, i) {
+      parts.slice(from).forEach(function (part, j) {
+        var i = from + j;
         var u = new SpeechSynthesisUtterance(part);
         if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-NG';
-        u.rate = 0.95;
-        if (i === parts.length - 1) u.onend = function () { if (speaking && speaking.card === card) stopSpeech(); };
-        u.onerror = function () { if (speaking && speaking.card === card) stopSpeech(); };
+        u.rate = RATES[speechRate];
+        u.onstart = function () { if (speaking === me) me.idx = i; };
+        if (i === parts.length - 1) u.onend = function () { if (speaking === me) stopSpeech(); };
+        u.onerror = function (e) { if (speaking === me && e.error !== 'interrupted' && e.error !== 'canceled') stopSpeech(); };
         speechSynthesis.speak(u);
       });
     });

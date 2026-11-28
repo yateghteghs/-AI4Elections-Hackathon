@@ -50,6 +50,7 @@ var AIVD_UI_STRINGS = {
     draftTag: 'Ìtumọ̀ àkọ́kọ́',
     auto: 'Ṣàwárí fúnra rẹ̀',
     listen: 'Gbọ́', stop: 'Dúró', noVoice: 'Kò sí ohùn {lang} lórí ẹ̀rọ yìí, nítorí náà a ń ka ẹ̀dà Gẹ̀ẹ́sì.',
+    speed: 'Ìyára kíkà', slow: 'Díẹ̀díẹ̀', normal: 'Bó ṣe yẹ', fast: 'Kíákíá', voice: 'Ohùn', bestVoice: 'Ohùn tó dára jù',
     language: 'Èdè', draftNotice: 'Ìtumọ̀ àkọ́kọ́ ni èyí; àwọn tó ń sọ Yorùbá ń ṣàyẹ̀wò rẹ̀. Ọ̀rọ̀ òfin tí a fà yọ wà ní èdè Gẹ̀ẹ́sì.'
   },
   ig: {
@@ -74,6 +75,7 @@ var AIVD_UI_STRINGS = {
     draftTag: 'Ntụgharị mbụ',
     auto: 'Chọpụta onwe ya',
     listen: 'Gee ntị', stop: 'Kwụsị', noVoice: 'Ngwaọrụ a enweghị olu {lang}, ya mere a na-agụ nke Bekee.',
+    speed: 'Ọsọ ọgụgụ', slow: 'Nwayọọ', normal: 'Nkịtị', fast: 'Ngwa ngwa', voice: 'Olu', bestVoice: 'Olu kacha mma',
     language: 'Asụsụ', draftNotice: 'Nke a bụ ntụgharị mbụ; ndị na-asụ Igbo na-enyocha ya. Ederede iwu e hotara dị n\'asụsụ Bekee.'
   },
   ha: {
@@ -98,6 +100,7 @@ var AIVD_UI_STRINGS = {
     draftTag: 'Fassarar farko',
     auto: 'Gano kai tsaye',
     listen: 'Saurara', stop: 'Tsaya', noVoice: 'Wannan na\'ura ba ta da muryar {lang}, don haka ana karanta ta Turanci.',
+    speed: 'Saurin karatu', slow: 'A hankali', normal: 'Daidai', fast: 'Da sauri', voice: 'Murya', bestVoice: 'Murya mafi kyau',
     language: 'Harshe', draftNotice: 'Wannan fassarar farko ce; masu magana da Hausa suna duba ta. Rubutun dokar da aka kawo yana cikin Turanci.'
   },
   tiv: {

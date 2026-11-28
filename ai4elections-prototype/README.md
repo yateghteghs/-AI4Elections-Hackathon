@@ -171,7 +171,9 @@ bash supabase/tests/run.sh
 Every answer has a **🔊 Listen** button. It reads the answer, the main source it cites (with "s. 47(3)" spoken as "section 47, subsection 3") and the caveat, and turns into **■ Stop** while speaking.
 
 - It uses the voices built into the visitor's phone or browser (the Web Speech API). It's free, sends nothing to a server, and works offline once the page has loaded. The button is hidden on browsers without speech support.
-- English and Pidgin use a Nigerian English voice where the device has one (`en-NG`), otherwise any English voice.
+- **Slow / Normal / Fast** (0.75×, 1×, 1.3×) and a **Voice** menu sit next to the button. Both are remembered on the device; changing either while reading carries on from the current sentence.
+- The default is the best-sounding voice the device has: "Natural", "Neural" and "Online" voices (e.g. Microsoft Abeo or Ezinne, Nigerian English, in Edge), then Google voices, then the rest. Novelty voices are skipped.
+- English and Pidgin prefer a Nigerian English voice (`en-NG`), otherwise any English voice.
 - Few devices have Yorùbá, Igbo or Hausa voices. When there isn't one, AIVD reads the **English version** of the same answer and shows a note in the chosen language saying so. If the device does have the voice, the answer is read in that language.
 - For real Yorùbá, Igbo, Hausa and Tiv speech on every device, a server-side text-to-speech service would be needed (a next step; it would also mean audio files leave the browser, so the privacy notice would need updating).
 
