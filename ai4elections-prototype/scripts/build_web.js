@@ -10,7 +10,8 @@ const path = require('path');
 
 const app = path.join(__dirname, '..');
 const out = path.join(app, '..', 'dist');
-const files = ['index.html', 'admin.html', 'privacy.html', 'terms.html', 'engine.js', 'data/provisions.js', 'data/rules.js', 'data/guidelines.js', 'data/languages.js'];
+const files = ['index.html', 'admin.html', 'privacy.html', 'terms.html', 'engine.js', 'data/provisions.js', 'data/rules.js', 'data/guidelines.js', 'data/languages.js',
+  'manifest.webmanifest', 'sw.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 
 fs.rmSync(out, { recursive: true, force: true });
 for (const f of files) {
@@ -67,6 +68,10 @@ if (problems.length) {
 fs.writeFileSync(path.join(out, 'config.js'),
   '/* Generated at build time by scripts/build_web.js */\n' +
   'window.AIVD_CONFIG = ' + JSON.stringify({ supabaseUrl: url, supabaseAnonKey: key, configProblems: codes, asrUrl: asrUrl, build: build }, null, 2) + ';\n');
+
+// Stamp the service worker with this build, so every deploy refreshes the offline cache.
+const swPath = path.join(out, 'sw.js');
+fs.writeFileSync(swPath, fs.readFileSync(swPath, 'utf8').replace('__BUILD__', build.replace(/[^\w.-]+/g, '-')));
 
 const { meta } = require(path.join(app, 'data', 'provisions.js'));
 console.log(`Built ${files.length + 1} files into dist/ · corpus: ${meta.corpus}${meta.verified ? ' (verified)' : ' (SAMPLE)'} · shared review queue: ${url && key ? 'on' : 'off'}`);

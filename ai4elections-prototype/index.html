@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Voter Desk</title>
-<meta name="description" content="AI Voter Desk (AIVD) by Index Prima: answers voter questions in English and Pidgin with citations to the Electoral Act 2026.">
+<meta name="description" content="AI Voter Desk (AIVD) by Index Prima: cited answers to voter questions from the Electoral Act 2026 in English, Pidgin, Yorùbá, Igbo and Hausa.">
+<meta name="theme-color" content="#0b7a4b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
   :root {
     --bg: #f6f7f5; --surface: #ffffff; --surface-2: #eef1ec; --text: #17201b; --muted: #5b665f;
@@ -54,6 +58,7 @@
 
   .banner { margin: 16px 0 0; padding: 10px 14px; border-radius: var(--radius); font-size: 14px; border: 1px solid; }
   .banner.warn { background: var(--warn-soft); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }
+  .banner.info { background: var(--info-soft); color: var(--info); border-color: color-mix(in srgb, var(--info) 30%, transparent); }
   .banner.ok { background: var(--brand-soft); color: var(--brand); border-color: color-mix(in srgb, var(--brand) 30%, transparent); }
 
   .ask { margin: 16px 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
@@ -162,6 +167,7 @@
   <div id="corpusBanner" class="banner warn" role="note"></div>
 
   <p id="langNotice" class="banner warn" hidden></p>
+  <p id="offlineNotice" class="banner info" role="status" hidden></p>
   <form class="ask" id="askForm" autocomplete="off">
     <label for="q" data-i18n="askLabel">Ask about voting and the Electoral Act</label>
     <textarea id="q" name="q" maxlength="600" data-i18n-ph="placeholder" placeholder="e.g. Can someone else collect my PVC for me?"></textarea>
@@ -240,6 +246,7 @@
       language: 'Language', auto: 'Auto-detect', draftTag: 'Draft translation',
       listen: 'Listen', stop: 'Stop', noVoice: 'This device has no {lang} voice, so the English version is being read.',
       speed: 'Reading speed', slow: 'Slow', normal: 'Normal', fast: 'Fast', voice: 'Voice', bestVoice: 'Best voice',
+      offline: 'You are offline. AI Voter Desk still answers from the Act stored on this device; voice input, sharing and flags sent to the team will work again when you reconnect.',
       speak: 'Speak', recording: 'Recording… tap again when you finish ({s}s left)', transcribing: 'Turning your voice into text…',
       waking: 'Starting the free speech server. The first time can take up to two minutes…', transcribed: 'Check the text, then press Ask.',
       micDenied: 'Microphone access was blocked. Allow it in your browser settings, or type your question.',
@@ -269,6 +276,7 @@
       language: 'Language', auto: 'Auto-detect', draftTag: 'Draft Pidgin',
       listen: 'Listen', stop: 'Stop', noVoice: 'Dis phone no get {lang} voice, so we dey read di English one.',
       speed: 'How fast e go read', slow: 'Slow', normal: 'Normal', fast: 'Fast', voice: 'Voice', bestVoice: 'Best voice',
+      offline: 'You no get network now. AI Voter Desk still dey answer from di Act wey dey this phone; voice, sharing and flag go work again when network come back.',
       speak: 'Talk am', recording: 'E dey record… press am again when you finish ({s}s remain)', transcribing: 'We dey turn your voice to text…',
       waking: 'We dey start di free speech server. Di first time fit take reach two minutes…', transcribed: 'Check di text, then press Ask.',
       micDenied: 'Dem block di microphone. Allow am for your browser settings, or type your question.',
@@ -313,6 +321,7 @@
     var L = uiLang();
     document.documentElement.lang = L;
     var n = langNotice(L); $('langNotice').hidden = !n; $('langNotice').textContent = n;
+    if (typeof updateOnline === 'function' && $('offlineNotice')) updateOnline();
     var sel = $('langSel');
     if (!sel.options.length) {
       sel.innerHTML = '<option value="auto"></option>' + LANGS.map(function (l) { return '<option value="' + l.code + '">' + esc(l.native) + '</option>'; }).join('');
@@ -784,11 +793,26 @@
     document.body.appendChild(a); a.click(); a.remove();
   });
 
+  // ---------- offline (service worker) ----------
+  // After the first visit AIVD works without a connection: answers come from files on the phone.
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+  function updateOnline() {
+    var off = navigator.onLine === false;
+    $('offlineNotice').hidden = !off;
+    $('offlineNotice').textContent = off ? t('offline') : '';
+    if ($('micBtn')) $('micBtn').disabled = off;
+  }
+  window.addEventListener('online', updateOnline);
+  window.addEventListener('offline', updateOnline);
+
   // ---------- init ----------
   var saved = store(LANG_KEY);
   setLang(saved && (saved === 'auto' || LANG_BY[saved]) ? saved : 'auto');
   updateCount();
   $('privacyNote').hidden = !SHARED;
+  updateOnline();
   var qs = new URLSearchParams(location.search).get('q');
   if (qs) ask(qs);
 })();
