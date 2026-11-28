@@ -1,0 +1,90 @@
+{
+  "ranAt": "2026-11-28T14:33:13.954Z",
+  "axe": "4.10.2",
+  "report": [
+    {
+      "page": "Main page with answer, conflict panel and flag form",
+      "scheme": "light",
+      "violations": [],
+      "passes": 28,
+      "incomplete": 2
+    },
+    {
+      "page": "Main page in Yorùbá",
+      "scheme": "light",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 2
+    },
+    {
+      "page": "Review Desk (demo data)",
+      "scheme": "light",
+      "violations": [],
+      "passes": 31,
+      "incomplete": 1
+    },
+    {
+      "page": "Review Desk sign-in",
+      "scheme": "light",
+      "violations": [],
+      "passes": 11,
+      "incomplete": 0
+    },
+    {
+      "page": "Privacy notice",
+      "scheme": "light",
+      "violations": [],
+      "passes": 18,
+      "incomplete": 0
+    },
+    {
+      "page": "Terms of use",
+      "scheme": "light",
+      "violations": [],
+      "passes": 17,
+      "incomplete": 0
+    },
+    {
+      "page": "Main page with answer, conflict panel and flag form",
+      "scheme": "dark",
+      "violations": [],
+      "passes": 28,
+      "incomplete": 2
+    },
+    {
+      "page": "Main page in Yorùbá",
+      "scheme": "dark",
+      "violations": [],
+      "passes": 24,
+      "incomplete": 2
+    },
+    {
+      "page": "Review Desk (demo data)",
+      "scheme": "dark",
+      "violations": [],
+      "passes": 31,
+      "incomplete": 1
+    },
+    {
+      "page": "Review Desk sign-in",
+      "scheme": "dark",
+      "violations": [],
+      "passes": 11,
+      "incomplete": 0
+    },
+    {
+      "page": "Privacy notice",
+      "scheme": "dark",
+      "violations": [],
+      "passes": 18,
+      "incomplete": 0
+    },
+    {
+      "page": "Terms of use",
+      "scheme": "dark",
+      "violations": [],
+      "passes": 17,
+      "incomplete": 0
+    }
+  ]
+}

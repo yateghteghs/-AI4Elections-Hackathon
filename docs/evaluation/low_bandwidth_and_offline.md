@@ -4,7 +4,7 @@
 Chromium (Playwright) loaded it from scratch, with network conditions emulated through the
 DevTools protocol and the CPU slowed 4x to approximate a low-end Android phone (360x740 screen).
 "Ready to ask" = the question box and example questions are usable. Script:
-`/tmp/.../offline_test.js` (reproduced in docs/evaluation/README.md).
+`ai4elections-prototype/tests/browser/offline_and_bandwidth.js`.
 
 | Network (emulated) | Data transferred | Page shown | Ready to ask | Time to answer (4x slower CPU) |
 |---|---|---|---|---|

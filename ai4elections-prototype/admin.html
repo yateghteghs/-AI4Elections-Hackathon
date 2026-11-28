@@ -113,7 +113,8 @@
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .tag.super { background: var(--info-soft); color: var(--info); }
   .adminfoot { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; padding-bottom: 28px; }
-  .adminfoot a { color: var(--brand); }
+  .adminfoot a { color: var(--brand); display: inline-block; padding-block: 3px; min-height: 24px; }
+  details summary { min-height: 24px; padding-block: 2px; }
   details.tableview summary { cursor: pointer; font-size: 13px; color: var(--muted); margin-top: 8px; }
 </style>
 </head>
@@ -162,7 +163,7 @@
         <h2>Questions per day</h2>
         <p class="sub">Stacked by how AI Voter Desk responded.</p>
         <div class="legend" id="legend"></div>
-        <div class="chart" id="chart"></div>
+        <div class="chart" id="chart" tabindex="0" role="region" aria-label="Questions per day chart (scrolls sideways on small screens; values are also in the table below)"></div>
         <details class="tableview"><summary>Show as table</summary><div class="scroll" id="chartTable"></div></details>
       </section>
 

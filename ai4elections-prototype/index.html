@@ -85,6 +85,7 @@
   .listen-note { font-size: 12px; flex-basis: 100%; }
   .listen .seg button { padding: 5px 10px; font-size: 13px; }
   .voicepick select { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 5px 10px; font-size: 13px; max-width: 220px; text-overflow: ellipsis; }
+  .ask textarea::placeholder { color: var(--muted); opacity: 1; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .chip { border: 1px dashed var(--border); background: transparent; border-radius: 999px; padding: 4px 10px; font-size: 13px; cursor: pointer; color: var(--muted); text-align: left; }
   .chip:hover { color: var(--text); border-style: solid; }
@@ -113,7 +114,7 @@
   .cite-tags { margin: 8px 0 0; }
   .tag.dated { background: var(--warn-soft); color: var(--warn); }
   .tag.guide-tag { background: var(--info-soft); color: var(--info); }
-  a.pdf { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--brand); }
+  a.pdf { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--brand); padding-block: 3px; min-height: 24px; }
   .small { font-size: 12px; margin: 4px 0 0; }
   .conflict { margin-top: 14px; border: 1px solid color-mix(in srgb, var(--warn) 45%, var(--border)); border-radius: 10px; overflow: hidden; }
   .conflict > header { background: var(--warn-soft); color: var(--warn); padding: 8px 12px; font-weight: 700; font-size: 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -144,6 +145,7 @@
   footer.site p { margin: 0 0 8px; }
   .footlinks { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
   .footlinks a, .privacy a { color: var(--brand); }
+  .footlinks a { display: inline-block; padding-block: 3px; min-height: 24px; }
 </style>
 </head>
 <body>
