@@ -49,6 +49,7 @@ var AIVD_UI_STRINGS = {
     privacyMore: 'Bí a ṣe ń ṣe àbójútó ìbéèrè', privacyLink: 'Ìkéde àṣírí', termsLink: 'Àwọn òfin ìlò', reviewerLink: 'Ìwọlé olùṣàyẹ̀wò',
     draftTag: 'Ìtumọ̀ àkọ́kọ́',
     auto: 'Ṣàwárí fúnra rẹ̀',
+    listen: 'Gbọ́', stop: 'Dúró', noVoice: 'Kò sí ohùn {lang} lórí ẹ̀rọ yìí, nítorí náà a ń ka ẹ̀dà Gẹ̀ẹ́sì.',
     language: 'Èdè', draftNotice: 'Ìtumọ̀ àkọ́kọ́ ni èyí; àwọn tó ń sọ Yorùbá ń ṣàyẹ̀wò rẹ̀. Ọ̀rọ̀ òfin tí a fà yọ wà ní èdè Gẹ̀ẹ́sì.'
   },
   ig: {
@@ -72,6 +73,7 @@ var AIVD_UI_STRINGS = {
     privacyMore: 'Otú anyị si ejikwa ajụjụ', privacyLink: 'Ọkwa nzuzo', termsLink: 'Usoro ojiji', reviewerLink: 'Nbanye ndị nyocha',
     draftTag: 'Ntụgharị mbụ',
     auto: 'Chọpụta onwe ya',
+    listen: 'Gee ntị', stop: 'Kwụsị', noVoice: 'Ngwaọrụ a enweghị olu {lang}, ya mere a na-agụ nke Bekee.',
     language: 'Asụsụ', draftNotice: 'Nke a bụ ntụgharị mbụ; ndị na-asụ Igbo na-enyocha ya. Ederede iwu e hotara dị n\'asụsụ Bekee.'
   },
   ha: {
@@ -95,6 +97,7 @@ var AIVD_UI_STRINGS = {
     privacyMore: 'Yadda muke kula da tambayoyi', privacyLink: 'Sanarwar sirri', termsLink: 'Sharuɗɗan amfani', reviewerLink: 'Shiga na masu bita',
     draftTag: 'Fassarar farko',
     auto: 'Gano kai tsaye',
+    listen: 'Saurara', stop: 'Tsaya', noVoice: 'Wannan na\'ura ba ta da muryar {lang}, don haka ana karanta ta Turanci.',
     language: 'Harshe', draftNotice: 'Wannan fassarar farko ce; masu magana da Hausa suna duba ta. Rubutun dokar da aka kawo yana cikin Turanci.'
   },
   tiv: {

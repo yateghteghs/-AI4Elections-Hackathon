@@ -166,6 +166,15 @@ bash supabase/tests/run.sh
 - **Native-speaker review:** run `node scripts/translations_sheet.js`. It writes `translations.csv` with every phrase in every language (blank = not translated yet). Send it to reviewers, copy their corrections back into `data/languages.js` / `data/rules.js`, and change the language's `status` to `reviewed`.
 - **Adding Tiv:** a Tiv speaker fills the Tiv column of the sheet, and adds Tiv election words to `AIVD_LANGUAGE_PACK` in `data/languages.js` (detection markers, function words to ignore, and words mapped to English terms). Then set Tiv's status to `draft`, add test questions (`tiv-*`) and run `npm test`.
 
+### Read aloud
+
+Every answer has a **🔊 Listen** button. It reads the answer, the main source it cites (with "s. 47(3)" spoken as "section 47, subsection 3") and the caveat, and turns into **■ Stop** while speaking.
+
+- It uses the voices built into the visitor's phone or browser (the Web Speech API). It's free, sends nothing to a server, and works offline once the page has loaded. The button is hidden on browsers without speech support.
+- English and Pidgin use a Nigerian English voice where the device has one (`en-NG`), otherwise any English voice.
+- Few devices have Yorùbá, Igbo or Hausa voices. When there isn't one, AIVD reads the **English version** of the same answer and shows a note in the chosen language saying so. If the device does have the voice, the answer is read in that language.
+- For real Yorùbá, Igbo, Hausa and Tiv speech on every device, a server-side text-to-speech service would be needed (a next step; it would also mean audio files leave the browser, so the privacy notice would need updating).
+
 ## How an answer is produced
 
 1. **Language.** Weighted marker words for each language (`wetin`/`abeg` for Pidgin, `idibo`/`bawo` for Yorùbá, `zabe`/`yaya` for Hausa, `ntuli`/`kedu` for Igbo, …) pick the language, with accents ignored. The language menu can override this.

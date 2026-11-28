@@ -67,6 +67,10 @@
   .btn.rate[aria-pressed="true"] { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
   .btn:disabled { cursor: default; }
   .thanks { font-size: 13px; color: var(--brand); }
+  .listen { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 10px; }
+  .listen-btn { font-size: 14px; }
+  .listen-btn[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .listen-note { font-size: 12px; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .chip { border: 1px dashed var(--border); background: transparent; border-radius: 999px; padding: 4px 10px; font-size: 13px; cursor: pointer; color: var(--muted); text-align: left; }
   .chip:hover { color: var(--text); border-style: solid; }
@@ -192,6 +196,7 @@
   var GUIDE = typeof AIVD_GUIDE_DOCS !== 'undefined' ? { documents: AIVD_GUIDE_DOCS, guidelines: AIVD_GUIDELINES } : null;
   var LANGS = typeof AIVD_LANGUAGES !== 'undefined' ? AIVD_LANGUAGES : [{ code: 'en', native: 'English', status: 'reviewed' }, { code: 'pcm', native: 'Pidgin', status: 'draft' }];
   var LANG_BY = {}; LANGS.forEach(function (l) { LANG_BY[l.code] = l; });
+  var TTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
   var engine = AIVD.createEngine({ provisions: AIVD_PROVISIONS, rules: AIVD_RULES, meta: AIVD_META, guidance: GUIDE,
     languagePack: typeof AIVD_LANGUAGE_PACK !== 'undefined' ? AIVD_LANGUAGE_PACK : null });
   var FLAG_KEY = 'aivd.flags.v1', LANG_KEY = 'aivd.lang.v1';
@@ -219,6 +224,7 @@
       privacy: 'Questions are recorded anonymously to improve AI Voter Desk. Please don\'t type names, phone numbers or other personal details.',
       privacyMore: 'How we handle questions', privacyLink: 'Privacy notice', termsLink: 'Terms of use', reviewerLink: 'Reviewer sign-in',
       language: 'Language', auto: 'Auto-detect', draftTag: 'Draft translation',
+      listen: 'Listen', stop: 'Stop', noVoice: 'This device has no {lang} voice, so the English version is being read.',
       draftNotice: 'This translation is a draft and is being checked by native speakers. Quoted law stays in English.'
     },
     pcm: {
@@ -241,6 +247,7 @@
       privacy: 'We dey keep di questions without your name to make AI Voter Desk better. Abeg no type your name, phone number or any personal tori.',
       privacyMore: 'How we dey handle questions', privacyLink: 'Privacy notice', termsLink: 'Terms of use', reviewerLink: 'Reviewer sign-in',
       language: 'Language', auto: 'Auto-detect', draftTag: 'Draft Pidgin',
+      listen: 'Listen', stop: 'Stop', noVoice: 'Dis phone no get {lang} voice, so we dey read di English one.',
       draftNotice: 'Dis Pidgin na draft; people wey sabi Pidgin well-well dey check am. Di law wey we quote dey for English.'
     }
   };
@@ -343,6 +350,7 @@
     html += '</div>';
     html += '<p class="answer-text">' + esc(r.text) + '</p>';
     if (r.caveat) html += '<p class="caveat">' + esc(r.caveat) + '</p>';
+    if (TTS) html += '<div class="listen"><button type="button" class="btn listen-btn" aria-pressed="false">🔊 ' + esc(t('listen', L)) + '</button><span class="listen-note muted" aria-live="polite"></span></div>';
 
     function citeTags(c) {
       var tags = '';
@@ -399,6 +407,8 @@
       '<button type="button" class="btn flagbtn">⚑ ' + esc(t('flag', L)) + '</button></div>';
     card.innerHTML = html;
     card.querySelector('.flagbtn').addEventListener('click', function () { openFlagForm(card, r); });
+    var lb = card.querySelector('.listen-btn');
+    if (lb) lb.addEventListener('click', function () { toggleSpeech(card, r); });
     card.querySelectorAll('.rate').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var rating = +btn.getAttribute('data-rating');
@@ -414,6 +424,103 @@
     });
     return card;
   }
+
+  // ---------- read aloud (browser speech synthesis) ----------
+  // Uses the voices installed on the device: free, no server, works offline.
+  // If there is no voice for the answer's language (common for Yorùbá, Igbo and
+  // Hausa), the English version of the same answer is read instead, and we say so.
+  var VOICE_TAGS = { en: ['en-NG', 'en-GB', 'en-US', 'en'], pcm: ['en-NG', 'en-GB', 'en-US', 'en'],
+                     yo: ['yo'], ig: ['ig'], ha: ['ha'], tiv: ['tiv'] };
+  var speaking = null;   // { card, btn }
+
+  function loadVoices() {
+    var v = speechSynthesis.getVoices();
+    if (v.length) return Promise.resolve(v);
+    return new Promise(function (resolve) {
+      var done = function () { resolve(speechSynthesis.getVoices()); };
+      speechSynthesis.addEventListener('voiceschanged', done, { once: true });
+      setTimeout(done, 1200);
+    });
+  }
+  function pickVoice(voices, lang) {
+    var tags = VOICE_TAGS[lang] || ['en'];
+    for (var i = 0; i < tags.length; i++) {
+      var tag = tags[i].toLowerCase();
+      var hit = voices.find(function (v) { var vl = (v.lang || '').toLowerCase().replace('_', '-'); return vl === tag || vl.indexOf(tag + '-') === 0; });
+      if (hit) return hit;
+    }
+    return null;
+  }
+  // Make citations sound natural: "s. 47(3)" -> "section 47, subsection 3", "para. 26(b)" -> "paragraph 26 b".
+  function speakable(text) {
+    return String(text || '')
+      .replace(/\bs\.\s*(\d+[A-Z]?)\((\d+)\)/g, 'section $1, subsection $2')
+      .replace(/\bs\.\s*(\d+[A-Z]?)/g, 'section $1')
+      .replace(/\bparas?\.\s*(\d+)\(([a-z])\)/g, 'paragraph $1 $2')
+      .replace(/\bparas?\.\s*(\d+)/g, 'paragraph $1')
+      .replace(/\bp\.\s*(\d+)/g, 'page $1')
+      .replace(/…/g, ' ')
+      .replace(/₦\s?([\d,]+)/g, '$1 naira');
+  }
+  function speechText(r, L) {
+    var parts = [r.text];
+    var src = (r.citations && r.citations[0]) || (r.guidance && r.guidance[0]);
+    if (src) parts.push(t('sources', L) + ': ' + src.label + '. ' + src.excerpt);
+    if (r.caveat) parts.push(r.caveat);
+    return speakable(parts.join(' \n '));
+  }
+  function chunks(text) {
+    // Some browsers stop long utterances early, so speak sentence by sentence.
+    var out = [];
+    text.split(/(?<=[.!?;:])\s+|\n/).forEach(function (sentence) {
+      sentence = sentence.trim();
+      while (sentence.length > 220) {
+        var cut = sentence.lastIndexOf(',', 220); if (cut < 80) cut = sentence.lastIndexOf(' ', 220);
+        out.push(sentence.slice(0, cut + 1)); sentence = sentence.slice(cut + 1).trim();
+      }
+      if (sentence) out.push(sentence);
+    });
+    return out;
+  }
+  function stopSpeech() {
+    speechSynthesis.cancel();
+    if (speaking) {
+      speaking.btn.setAttribute('aria-pressed', 'false');
+      speaking.btn.textContent = '🔊 ' + t('listen', speaking.lang);
+      speaking = null;
+    }
+  }
+  function toggleSpeech(card, r) {
+    var btn = card.querySelector('.listen-btn'), note = card.querySelector('.listen-note');
+    var wasMe = speaking && speaking.card === card;
+    stopSpeech();
+    if (wasMe) return;
+    loadVoices().then(function (voices) {
+      var L = r.lang, voice = pickVoice(voices, L), rr = r, speakLang = L;
+      note.textContent = '';
+      if (!voice && L !== 'en' && L !== 'pcm') {
+        // No voice for this language on the device: read the English version instead.
+        rr = engine.ask(r.question, { lang: 'en' });
+        speakLang = 'en';
+        voice = pickVoice(voices, 'en');
+        note.textContent = t('noVoice', L).replace('{lang}', langName(L));
+      }
+      var text = speechText(rr, speakLang === 'en' && L !== 'en' && L !== 'pcm' ? 'en' : L);
+      var parts = chunks(text);
+      speaking = { card: card, btn: btn, lang: L };
+      btn.setAttribute('aria-pressed', 'true');
+      btn.textContent = '■ ' + t('stop', L);
+      parts.forEach(function (part, i) {
+        var u = new SpeechSynthesisUtterance(part);
+        if (voice) { u.voice = voice; u.lang = voice.lang; } else u.lang = 'en-NG';
+        u.rate = 0.95;
+        if (i === parts.length - 1) u.onend = function () { if (speaking && speaking.card === card) stopSpeech(); };
+        u.onerror = function () { if (speaking && speaking.card === card) stopSpeech(); };
+        speechSynthesis.speak(u);
+      });
+    });
+  }
+  window.addEventListener('pagehide', function () { if (TTS) speechSynthesis.cancel(); });
 
   // ---------- flag for review ----------
   function openFlagForm(card, r) {
