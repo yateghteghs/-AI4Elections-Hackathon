@@ -51,6 +51,7 @@ var AIVD_UI_STRINGS = {
     auto: 'Ṣàwárí fúnra rẹ̀',
     listen: 'Gbọ́', stop: 'Dúró', noVoice: 'Kò sí ohùn {lang} lórí ẹ̀rọ yìí, nítorí náà a ń ka ẹ̀dà Gẹ̀ẹ́sì.',
     speed: 'Ìyára kíkà', slow: 'Díẹ̀díẹ̀', normal: 'Bó ṣe yẹ', fast: 'Kíákíá', voice: 'Ohùn', bestVoice: 'Ohùn tó dára jù',
+    speak: 'Sọ̀rọ̀', recording: 'Ó ń gbà sílẹ̀… tẹ̀ ẹ́ lẹ́ẹ̀kan sí i nígbà tí o bá parí (ìṣẹ́jú-àáyá {s} ló kù)', transcribing: 'À ń sọ ohùn rẹ di ọ̀rọ̀ kíkọ…', waking: 'À ń tan ẹ̀rọ ohùn ọ̀fẹ́. Ìgbà àkọ́kọ́ lè gba ìṣẹ́jú méjì…', transcribed: 'Ṣàyẹ̀wò ọ̀rọ̀ náà, lẹ́yìn náà tẹ Béèrè.', micDenied: 'A dí gbohùngbohùn (microphone) lọ́wọ́. Gbà á láàyè nínú ètò ẹ̀rọ aṣàwákiri rẹ, tàbí kọ ìbéèrè rẹ.', speechError: 'Ohùn kò ṣiṣẹ́ báyìí. Jọ̀wọ́ kọ ìbéèrè rẹ.', kbdTip: 'Ìmọ̀ràn: o tún lè tẹ 🎤 lórí kọ́bọ́ọ̀dù fóònù rẹ láti sọ ìbéèrè rẹ.',
     language: 'Èdè', draftNotice: 'Ìtumọ̀ àkọ́kọ́ ni èyí; àwọn tó ń sọ Yorùbá ń ṣàyẹ̀wò rẹ̀. Ọ̀rọ̀ òfin tí a fà yọ wà ní èdè Gẹ̀ẹ́sì.'
   },
   ig: {
@@ -76,6 +77,7 @@ var AIVD_UI_STRINGS = {
     auto: 'Chọpụta onwe ya',
     listen: 'Gee ntị', stop: 'Kwụsị', noVoice: 'Ngwaọrụ a enweghị olu {lang}, ya mere a na-agụ nke Bekee.',
     speed: 'Ọsọ ọgụgụ', slow: 'Nwayọọ', normal: 'Nkịtị', fast: 'Ngwa ngwa', voice: 'Olu', bestVoice: 'Olu kacha mma',
+    speak: 'Kwuo', recording: 'Ọ na-edekọ… pịa ya ọzọ mgbe ị mechara (sekọnd {s} fọdụrụ)', transcribing: 'Anyị na-agbanwe olu gị ka ọ bụrụ ederede…', waking: 'Anyị na-amalite sava olu efu. Oge mbụ nwere ike were ruo nkeji abụọ…', transcribed: 'Lelee ederede ahụ, wee pịa Jụọ.', micDenied: 'E gbochiri igwe okwu (microphone). Kwe ya na ntọala ihe nchọgharị gị, ma ọ bụ dee ajụjụ gị.', speechError: 'Olu anaghị arụ ọrụ ugbu a. Biko dee ajụjụ gị.', kbdTip: 'Ndụmọdụ: ị nwekwara ike ịpị 🎤 dị na kiiboodu ekwentị gị iji kwuo ajụjụ gị.',
     language: 'Asụsụ', draftNotice: 'Nke a bụ ntụgharị mbụ; ndị na-asụ Igbo na-enyocha ya. Ederede iwu e hotara dị n\'asụsụ Bekee.'
   },
   ha: {
@@ -101,6 +103,7 @@ var AIVD_UI_STRINGS = {
     auto: 'Gano kai tsaye',
     listen: 'Saurara', stop: 'Tsaya', noVoice: 'Wannan na\'ura ba ta da muryar {lang}, don haka ana karanta ta Turanci.',
     speed: 'Saurin karatu', slow: 'A hankali', normal: 'Daidai', fast: 'Da sauri', voice: 'Murya', bestVoice: 'Murya mafi kyau',
+    speak: 'Yi magana', recording: 'Ana nadi… sake dannawa idan ka gama (saura daƙiƙa {s})', transcribing: 'Ana mayar da muryarka rubutu…', waking: 'Ana kunna sabar murya ta kyauta. Na farko zai iya ɗaukar har minti biyu…', transcribed: 'Duba rubutun, sannan ka danna Tambaya.', micDenied: 'An toshe makirufo. Ka ba da izini a saitunan burauzarka, ko ka rubuta tambayarka.', speechError: 'Murya ba ta aiki yanzu. Don Allah ka rubuta tambayarka.', kbdTip: 'Shawara: za ka iya danna 🎤 a kan madannin wayarka don faɗin tambayarka.',
     language: 'Harshe', draftNotice: 'Wannan fassarar farko ce; masu magana da Hausa suna duba ta. Rubutun dokar da aka kawo yana cikin Turanci.'
   },
   tiv: {

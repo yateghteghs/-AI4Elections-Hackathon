@@ -36,6 +36,11 @@ function jwtRole(k) {
 }
 // Which code is live: the git commit Vercel built (VERCEL_GIT_COMMIT_SHA), plus the build time.
 const build = ((process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7) || 'local') + ' · ' + new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
+// Voice input (optional): address of the N-ATLaS speech-to-text Space, e.g. https://name-aivd-asr.hf.space
+let asrUrl = (process.env.ASR_URL || '').trim();
+const asrMatch = asrUrl.match(/https:\/\/[a-z0-9.-]+(?::\d+)?/i);
+asrUrl = asrMatch ? asrMatch[0].toLowerCase() : '';
+if (process.env.ASR_URL && !asrUrl) console.warn('ASR_URL is not an https:// address; voice input is OFF for this build.');
 const problems = [];
 // Short codes (never values) written into config.js so the site can explain itself.
 const codes = [];
@@ -61,7 +66,7 @@ if (problems.length) {
 }
 fs.writeFileSync(path.join(out, 'config.js'),
   '/* Generated at build time by scripts/build_web.js */\n' +
-  'window.AIVD_CONFIG = ' + JSON.stringify({ supabaseUrl: url, supabaseAnonKey: key, configProblems: codes, build: build }, null, 2) + ';\n');
+  'window.AIVD_CONFIG = ' + JSON.stringify({ supabaseUrl: url, supabaseAnonKey: key, configProblems: codes, asrUrl: asrUrl, build: build }, null, 2) + ';\n');
 
 const { meta } = require(path.join(app, 'data', 'provisions.js'));
 console.log(`Built ${files.length + 1} files into dist/ · corpus: ${meta.corpus}${meta.verified ? ' (verified)' : ' (SAMPLE)'} · shared review queue: ${url && key ? 'on' : 'off'}`);

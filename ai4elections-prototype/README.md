@@ -60,6 +60,7 @@ ai4elections-prototype/
 │   ├── build_web.js         Builds dist/ for Vercel and writes config.js from env vars
 │   ├── translations_sheet.js  Exports every phrase in every language to a CSV for native-speaker review
 │   └── topic_map.json       Keyword → topic tags used by the test set
+├── ../asr-space/            Free Hugging Face Space: N-ATLaS speech-to-text service for 🎤 Speak (top-level folder)
 ├── supabase/
 │   ├── schema.sql           1st migration: flags table + insert-only row-level security
 │   ├── 002_dashboard.sql    2nd migration: question log, feedback, reviewers, triage rights
@@ -176,6 +177,30 @@ Every answer has a **🔊 Listen** button. It reads the answer, the main source 
 - English and Pidgin prefer a Nigerian English voice (`en-NG`), otherwise any English voice.
 - Few devices have Yorùbá, Igbo or Hausa voices. When there isn't one, AIVD reads the **English version** of the same answer and shows a note in the chosen language saying so. If the device does have the voice, the answer is read in that language.
 - For real Yorùbá, Igbo, Hausa and Tiv speech on every device, a server-side text-to-speech service would be needed (a next step; it would also mean audio files leave the browser, so the privacy notice would need updating).
+
+### Voice input (🎤 Speak)
+
+Voters can speak their question instead of typing it. The **🎤 Speak** button records up to 30 seconds, turns it into text with the **N-ATLaS** speech recognition models (Yorùbá, Hausa, Igbo, Nigerian-accented English), and puts the text in the question box for the voter to check before pressing Ask. It uses the model for the language chosen in the menu; Auto, English, Pidgin and Tiv use the Nigerian English model.
+
+- **Free hosting:** the models run on a free **Hugging Face Space** (Docker, "CPU basic": 2 CPUs, 16 GB RAM). The code is in the repo's top-level `asr-space/` folder. A free Space sleeps when unused, so the first recording after a quiet spell can take a minute or two while it wakes; after that, a recording takes a few seconds.
+- **Licence (N-ATLaS terms of use):** allowed for civic technology; limited to **1,000 active users per 30 days** without a commercial licence from Awarri Technologies (datasupport@awarri.com); credit "Awarri Technologies and the Federal Government of Nigeria, developers of N-ATLaS" is shown under every transcript.
+- **Privacy:** recordings are processed and deleted straight away; neither audio nor text is stored by the speech service. The privacy notice and terms explain this.
+- The button only appears once `ASR_URL` is set in Vercel. Without it, the page shows a tip to use the 🎤 on the phone keyboard (Gboard voice typing supports Yorùbá, Hausa and Igbo).
+
+**Setup (free, about 20 minutes):**
+
+1. Create a free account at <https://huggingface.co/join>.
+2. While signed in, open each model page and accept the terms ("Agree and access repository"): [Yoruba-ASR](https://huggingface.co/NCAIR1/Yoruba-ASR), [Hausa-ASR](https://huggingface.co/NCAIR1/Hausa-ASR), [Igbo-ASR](https://huggingface.co/NCAIR1/Igbo-ASR), [NigerianAccentedEnglish](https://huggingface.co/NCAIR1/NigerianAccentedEnglish).
+3. **Settings → Access Tokens → Create new token**, type **Read**, and copy it.
+4. **New → Space**: name `aivd-asr`, SDK **Docker** (Blank), hardware **CPU basic (free)**, visibility **Public**. Create.
+5. In the Space, **Files → Add file → Upload files**: upload `Dockerfile`, `app.py`, `requirements.txt` and `README.md` from `asr-space/`, then commit.
+6. In the Space, **Settings → Variables and secrets**:
+   - **New secret** `HF_TOKEN` = the token from step 3;
+   - **New variable** `ALLOWED_ORIGINS` = `https://aivd-five.vercel.app`.
+7. Wait for the Space to say **Running** (the first build takes several minutes). Its address is `https://<your-username>-aivd-asr.hf.space`; opening `…/health` should show `"ok": true`.
+8. In **Vercel → Settings → Environment Variables**, add `ASR_URL` = that address, then **Redeploy**. The 🎤 Speak button appears.
+
+Test the service code locally with a stand-in model: `python asr-space/test_app.py` (needs `fastapi`, `python-multipart`, `numpy`, `httpx` and `ffmpeg`).
 
 ## How an answer is produced
 
@@ -302,6 +327,7 @@ Every flag is saved in the browser's `localStorage` (shown under **Review queue*
 - [ ] Pidgin, Yorùbá, Igbo and Hausa reviewed by native speakers (`node scripts/translations_sheet.js`)
 - [ ] Tiv translation added by a Tiv speaker
 - [ ] `supabase/004_languages.sql` run, so questions in the new languages are logged
+- [ ] Voice input: N-ATLaS terms accepted, Hugging Face Space running, `ASR_URL` set in Vercel
 - [ ] Demo questions rehearsed against the real corpus
 - [ ] Team names and roles added below
 - [ ] Contact details added to `privacy.html` and `terms.html`, and the data-retention period in the privacy notice confirmed

@@ -61,6 +61,13 @@
   .ask textarea { width: 100%; min-height: 76px; resize: vertical; border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: var(--bg); }
   .ask .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
   .ask .hint { color: var(--muted); font-size: 13px; margin-right: auto; }
+  .btn.mic[aria-pressed="true"] { background: var(--danger); color: var(--surface); border-color: var(--danger); }
+  .askbtns { display: inline-flex; gap: 8px; align-items: center; margin-left: auto; }
+  .ask .hint { flex: 1 1 240px; min-width: 0; }
+  .voicestatus { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+  .voicestatus.err { color: var(--danger); } .voicestatus.ok { color: var(--brand); }
+  .voicestatus .credit { display: block; font-size: 11px; margin-top: 2px; }
+  .kbdtip { margin: 8px 0 0; font-size: 12px; }
   .privacy { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
   .helpful { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-right: auto; font-size: 13px; }
   .btn.rate { padding: 4px 10px; font-size: 13px; }
@@ -160,8 +167,13 @@
     <textarea id="q" name="q" maxlength="600" data-i18n-ph="placeholder" placeholder="e.g. Can someone else collect my PVC for me?"></textarea>
     <div class="row">
       <span class="hint" data-i18n="hint">Answers cite the Act. No voting advice or predictions.</span>
-      <button class="btn primary" type="submit" id="askBtn" data-i18n="ask">Ask</button>
+      <span class="askbtns">
+        <button class="btn mic" type="button" id="micBtn" hidden aria-pressed="false">🎤 <span data-i18n="speak">Speak</span></button>
+        <button class="btn primary" type="submit" id="askBtn" data-i18n="ask">Ask</button>
+      </span>
     </div>
+    <p class="voicestatus" id="voiceStatus" aria-live="polite" hidden></p>
+    <p class="kbdtip muted" id="kbdTip" data-i18n="kbdTip">Tip: you can also tap 🎤 on your phone keyboard to speak your question.</p>
     <div class="chips" id="chips" aria-label="Example questions"></div>
     <p class="privacy" id="privacyNote" hidden><span data-i18n="privacy"></span> <a href="privacy.html" data-i18n="privacyMore">How we handle questions</a></p>
   </form>
@@ -228,6 +240,11 @@
       language: 'Language', auto: 'Auto-detect', draftTag: 'Draft translation',
       listen: 'Listen', stop: 'Stop', noVoice: 'This device has no {lang} voice, so the English version is being read.',
       speed: 'Reading speed', slow: 'Slow', normal: 'Normal', fast: 'Fast', voice: 'Voice', bestVoice: 'Best voice',
+      speak: 'Speak', recording: 'Recording… tap again when you finish ({s}s left)', transcribing: 'Turning your voice into text…',
+      waking: 'Starting the free speech server. The first time can take up to two minutes…', transcribed: 'Check the text, then press Ask.',
+      micDenied: 'Microphone access was blocked. Allow it in your browser settings, or type your question.',
+      speechError: 'Voice input isn\'t working right now. Please type your question.', speakAuto: 'Speaking Yorùbá, Igbo or Hausa? Choose it in the language menu first.',
+      kbdTip: 'Tip: you can also tap 🎤 on your phone keyboard to speak your question.', poweredBy: 'Voice input by N-ATLaS (Awarri Technologies and the Federal Government of Nigeria)',
       draftNotice: 'This translation is a draft and is being checked by native speakers. Quoted law stays in English.'
     },
     pcm: {
@@ -252,6 +269,11 @@
       language: 'Language', auto: 'Auto-detect', draftTag: 'Draft Pidgin',
       listen: 'Listen', stop: 'Stop', noVoice: 'Dis phone no get {lang} voice, so we dey read di English one.',
       speed: 'How fast e go read', slow: 'Slow', normal: 'Normal', fast: 'Fast', voice: 'Voice', bestVoice: 'Best voice',
+      speak: 'Talk am', recording: 'E dey record… press am again when you finish ({s}s remain)', transcribing: 'We dey turn your voice to text…',
+      waking: 'We dey start di free speech server. Di first time fit take reach two minutes…', transcribed: 'Check di text, then press Ask.',
+      micDenied: 'Dem block di microphone. Allow am for your browser settings, or type your question.',
+      speechError: 'Voice no dey work now. Abeg type your question.', speakAuto: 'You wan talk Yorùbá, Igbo or Hausa? Choose am for di language menu first.',
+      kbdTip: 'Tip: you fit press di 🎤 for your phone keyboard to talk your question.', poweredBy: 'Voice input by N-ATLaS (Awarri Technologies and the Federal Government of Nigeria)',
       draftNotice: 'Dis Pidgin na draft; people wey sabi Pidgin well-well dey check am. Di law wey we quote dey for English.'
     }
   };
@@ -439,6 +461,77 @@
       });
     });
     return card;
+  }
+
+  // ---------- voice input (N-ATLaS speech-to-text) ----------
+  // Records up to 30 s, sends it to the AIVD speech Space (N-ATLaS ASR models) and puts the
+  // text in the question box for the voter to check. Hidden unless ASR_URL is configured.
+  var ASR = (window.AIVD_CONFIG || {}).asrUrl || '';
+  var MIC_OK = !!(ASR && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  var ASR_LANGS = { yo: 'yo', ig: 'ig', ha: 'ha' };          // en, pcm, tiv and auto use the Nigerian English model
+  var rec = null;
+  function voiceStatus(text, kind, credit) {
+    var el = $('voiceStatus');
+    el.hidden = !text; el.className = 'voicestatus ' + (kind || '');
+    el.textContent = text || '';
+    if (credit) { var c = document.createElement('span'); c.className = 'credit'; c.textContent = t('poweredBy'); el.appendChild(c); }
+  }
+  function micLabel(recording) {
+    var b = $('micBtn');
+    b.setAttribute('aria-pressed', String(recording));
+    b.innerHTML = recording ? '■ ' + esc(t('stop')) : '🎤 <span data-i18n="speak">' + esc(t('speak')) + '</span>';
+  }
+  function startRecording() {
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var mime = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(function (m) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m); }) || '';
+      var mr = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined), parts = [], left = 30;
+      rec = { mr: mr, stream: stream };
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) parts.push(e.data); };
+      mr.onstop = function () {
+        stream.getTracks().forEach(function (tr) { tr.stop(); });
+        clearInterval(rec && rec.timer); rec = null; micLabel(false);
+        sendRecording(new Blob(parts, { type: mr.mimeType || mime || 'audio/webm' }));
+      };
+      mr.start();
+      micLabel(true);
+      voiceStatus(t('recording').replace('{s}', left) + (langPref === 'auto' || !ASR_LANGS[langPref] ? ' ' + t('speakAuto') : ''));
+      rec.timer = setInterval(function () {
+        left -= 1;
+        if (left <= 0) { if (mr.state !== 'inactive') mr.stop(); return; }
+        voiceStatus(t('recording').replace('{s}', left) + (langPref === 'auto' || !ASR_LANGS[langPref] ? ' ' + t('speakAuto') : ''));
+      }, 1000);
+    }).catch(function () { voiceStatus(t('micDenied'), 'err'); });
+  }
+  function sendRecording(blob) {
+    var lang = ASR_LANGS[langPref] || 'en';
+    var fd = new FormData();
+    fd.append('audio', blob, 'question.' + (/mp4/.test(blob.type) ? 'm4a' : /ogg/.test(blob.type) ? 'ogg' : 'webm'));
+    var ctl = new AbortController(), slow = setTimeout(function () { voiceStatus(t('waking')); }, 8000);
+    var kill = setTimeout(function () { ctl.abort(); }, 150000);
+    $('micBtn').disabled = true;
+    voiceStatus(t('transcribing'));
+    fetch(ASR + '/transcribe?lang=' + lang, { method: 'POST', body: fd, signal: ctl.signal })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (j) {
+          if (!res.ok) throw new Error(j.detail || t('speechError'));
+          return j;
+        });
+      })
+      .then(function (j) {
+        var text = (j.text || '').trim();
+        if (!text) throw new Error(t('speechError'));
+        $('q').value = text; $('q').focus();
+        voiceStatus(t('transcribed'), 'ok', true);
+      })
+      .catch(function (err) { voiceStatus(err && err.name !== 'AbortError' && err.message && !/fetch|network/i.test(err.message) ? err.message : t('speechError'), 'err'); })
+      .then(function () { clearTimeout(slow); clearTimeout(kill); $('micBtn').disabled = false; });
+  }
+  if (MIC_OK) {
+    $('micBtn').hidden = false;
+    $('micBtn').addEventListener('click', function () {
+      if (rec) { if (rec.mr.state !== 'inactive') rec.mr.stop(); }
+      else startRecording();
+    });
   }
 
   // ---------- read aloud (browser speech synthesis) ----------
