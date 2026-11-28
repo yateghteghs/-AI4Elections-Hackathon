@@ -12,5 +12,5 @@
     "test:db": "bash supabase/tests/run.sh",
     "eval:heldout": "node tests/eval_heldout.js"
   },
-  "license": "UNLICENSED"
+  "license": "MIT"
 }

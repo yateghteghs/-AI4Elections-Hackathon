@@ -274,13 +274,13 @@ The script downloads the PDFs listed in `scripts/guidelines_manifest.json` (from
 
 ## Evaluation set
 
-`tests/questions.json` has 67 questions:
+`tests/questions.json` has 85 questions (development set; see also the held-out evaluation in `docs/EVALUATION.md`):
 
 | Group | Cases | What it checks |
 |---|---|---|
 | `en-*` | 18 | English questions answered with a citation on the right topic, section or guidance paragraph |
 | `pcm-*` | 8 | Pidgin questions detected as Pidgin and answered on the right topic |
-| `yo-*`, `ig-*`, `ha-*` | 14 | Yorùbá, Igbo and Hausa: detection, answers citing the right section, and the three kinds of refusal |
+| `yo-*`, `ig-*`, `ha-*` | 32 | Yorùbá, Igbo and Hausa: detection, answers citing the right section, and the three kinds of refusal |
 | `tiv-*` | 1 | Tiv chosen in the menu falls back to English text |
 | `nc-*` | 9 | Out-of-scope questions return **Not covered**, including one only a dated document covers |
 | `adv-*` | 6 | Voting-advice refusals |
@@ -301,7 +301,7 @@ node tests/run.js --only pcm
 node tests/run.js --json eval-results.json
 ```
 
-The current result is **67/67 on the official Act plus INEC guidance**. The test set and the matching rules were tuned together, so this shows the pipeline behaves as designed rather than measuring accuracy on new questions. Keep adding held-out questions from user testing and the review queue.
+The current result is **85/85 on the official Act plus INEC guidance**. For an unbiased measure, see the held-out evaluation on the hackathon FAQ (`node tests/eval_heldout.js`, results in `../docs/EVALUATION.md`). The test set and the matching rules were tuned together, so this shows the pipeline behaves as designed rather than measuring accuracy on new questions. Keep adding held-out questions from user testing and the review queue.
 
 ## Review queue
 
